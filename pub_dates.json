@@ -57025,6 +57025,391 @@
    "pub_date": "2026-07-10",
    "precision": "day",
    "source": "article"
+  },
+  "30272171": {
+   "pub_date": "2018-11-01",
+   "precision": "day",
+   "source": "journal"
+  },
+  "26745253": {
+   "pub_date": "2016-01-08",
+   "precision": "day",
+   "source": "article"
+  },
+  "27884013": {
+   "pub_date": "2016-11-25",
+   "precision": "day",
+   "source": "article"
+  },
+  "36827523": {
+   "pub_date": "2023-01-01",
+   "precision": "day",
+   "source": "journal"
+  },
+  "25957977": {
+   "pub_date": "2015-05-06",
+   "precision": "day",
+   "source": "article"
+  },
+  "25900731": {
+   "pub_date": "2015-07-01",
+   "precision": "month",
+   "source": "journal"
+  },
+  "28827377": {
+   "pub_date": "2017-08-21",
+   "precision": "day",
+   "source": "article"
+  },
+  "26760044": {
+   "pub_date": "2016-01-13",
+   "precision": "day",
+   "source": "article"
+  },
+  "43183006": {
+   "pub_date": "2027-01-01",
+   "precision": "day",
+   "source": "journal"
+  },
+  "43183007": {
+   "pub_date": "2027-01-01",
+   "precision": "day",
+   "source": "journal"
+  },
+  "43183002": {
+   "pub_date": "2027-01-01",
+   "precision": "day",
+   "source": "journal"
+  },
+  "43183000": {
+   "pub_date": "2027-01-01",
+   "precision": "day",
+   "source": "journal"
+  },
+  "43221984": {
+   "pub_date": "2026-12-21",
+   "precision": "day",
+   "source": "article"
+  },
+  "43243773": {
+   "pub_date": "2026-12-27",
+   "precision": "day",
+   "source": "article"
+  },
+  "29959430": {
+   "pub_date": "2018-08-01",
+   "precision": "month",
+   "source": "journal"
+  },
+  "29769693": {
+   "pub_date": "2018-07-01",
+   "precision": "month",
+   "source": "journal"
+  },
+  "37982855": {
+   "pub_date": "2023-11-20",
+   "precision": "day",
+   "source": "article"
+  },
+  "26194704": {
+   "pub_date": "2015-07-21",
+   "precision": "day",
+   "source": "article"
+  },
+  "30425094": {
+   "pub_date": "2018-12-01",
+   "precision": "month",
+   "source": "journal"
+  },
+  "28359099": {
+   "pub_date": "2017-03-01",
+   "precision": "day",
+   "source": "journal"
+  },
+  "24690232": {
+   "pub_date": "2014-03-29",
+   "precision": "day",
+   "source": "article"
+  },
+  "24631254": {
+   "pub_date": "2014-03-14",
+   "precision": "day",
+   "source": "article"
+  },
+  "31421951": {
+   "pub_date": "2019-07-10",
+   "precision": "day",
+   "source": "article"
+  },
+  "30275248": {
+   "pub_date": "2018-10-01",
+   "precision": "month",
+   "source": "journal"
+  },
+  "30275247": {
+   "pub_date": "2018-10-01",
+   "precision": "month",
+   "source": "journal"
+  },
+  "37884467": {
+   "pub_date": "2023-10-26",
+   "precision": "day",
+   "source": "article"
+  },
+  "34214482": {
+   "pub_date": "2021-06-30",
+   "precision": "day",
+   "source": "article"
+  },
+  "29377879": {
+   "pub_date": "2018-01-29",
+   "precision": "day",
+   "source": "article"
+  },
+  "32457214": {
+   "pub_date": "2020-06-01",
+   "precision": "month",
+   "source": "journal"
+  },
+  "42625006": {
+   "pub_date": "2026-08-20",
+   "precision": "day",
+   "source": "article"
+  },
+  "40685150": {
+   "pub_date": "2025-08-01",
+   "precision": "day",
+   "source": "journal"
+  },
+  "36729053": {
+   "pub_date": "2023-02-02",
+   "precision": "day",
+   "source": "article"
+  },
+  "31964759": {
+   "pub_date": "2020-01-21",
+   "precision": "day",
+   "source": "article"
+  },
+  "35490285": {
+   "pub_date": "2022-05-01",
+   "precision": "day",
+   "source": "journal"
+  },
+  "41833317": {
+   "pub_date": "2026-04-01",
+   "precision": "day",
+   "source": "journal"
+  },
+  "38963712": {
+   "pub_date": "2024-08-03",
+   "precision": "day",
+   "source": "article"
+  },
+  "30374425": {
+   "pub_date": "2018-07-19",
+   "precision": "day",
+   "source": "article"
+  },
+  "36175155": {
+   "pub_date": "2022-09-29",
+   "precision": "day",
+   "source": "article"
+  },
+  "43120615": {
+   "pub_date": "2026-09-04",
+   "precision": "day",
+   "source": "article"
+  },
+  "43180143": {
+   "pub_date": "2026-12-12",
+   "precision": "day",
+   "source": "article"
+  },
+  "21357346": {
+   "pub_date": "2011-02-28",
+   "precision": "day",
+   "source": "article"
+  },
+  "40300071": {
+   "pub_date": "2025-04-29",
+   "precision": "day",
+   "source": "article"
+  },
+  "37462699": {
+   "pub_date": "2023-07-18",
+   "precision": "day",
+   "source": "journal"
+  },
+  "22084329": {
+   "pub_date": "2011-11-14",
+   "precision": "day",
+   "source": "article"
+  },
+  "31656225": {
+   "pub_date": "2019-10-27",
+   "precision": "day",
+   "source": "article"
+  },
+  "30077361": {
+   "pub_date": "2018-03-23",
+   "precision": "day",
+   "source": "article"
+  },
+  "32348471": {
+   "pub_date": "2020-05-01",
+   "precision": "day",
+   "source": "journal"
+  },
+  "27458300": {
+   "pub_date": "2016-07-25",
+   "precision": "day",
+   "source": "article"
+  },
+  "28214419": {
+   "pub_date": "2017-02-01",
+   "precision": "month",
+   "source": "journal"
+  },
+  "36994715": {
+   "pub_date": "2023-03-30",
+   "precision": "day",
+   "source": "article"
+  },
+  "35603599": {
+   "pub_date": "2022-05-23",
+   "precision": "day",
+   "source": "article"
+  },
+  "27736313": {
+   "pub_date": "2016-10-13",
+   "precision": "day",
+   "source": "article"
+  },
+  "37670148": {
+   "pub_date": "2023-09-05",
+   "precision": "day",
+   "source": "article"
+  },
+  "34687601": {
+   "pub_date": "2021-10-20",
+   "precision": "day",
+   "source": "article"
+  },
+  "24893135": {
+   "pub_date": "2014-06-01",
+   "precision": "month",
+   "source": "journal"
+  },
+  "25810047": {
+   "pub_date": "2015-06-01",
+   "precision": "month",
+   "source": "journal"
+  },
+  "27521067": {
+   "pub_date": "2016-10-01",
+   "precision": "month",
+   "source": "journal"
+  },
+  "28368518": {
+   "pub_date": "2017-05-01",
+   "precision": "day",
+   "source": "journal"
+  },
+  "29522147": {
+   "pub_date": "2018-04-01",
+   "precision": "day",
+   "source": "journal"
+  },
+  "39652037": {
+   "pub_date": "2024-12-09",
+   "precision": "day",
+   "source": "article"
+  },
+  "24945456": {
+   "pub_date": "2014-07-01",
+   "precision": "month",
+   "source": "journal"
+  },
+  "42119588": {
+   "pub_date": "2026-05-12",
+   "precision": "day",
+   "source": "article"
+  },
+  "31177185": {
+   "pub_date": "2019-06-08",
+   "precision": "day",
+   "source": "article"
+  },
+  "36066457": {
+   "pub_date": "2023-03-04",
+   "precision": "day",
+   "source": "journal"
+  },
+  "42742157": {
+   "pub_date": "2026-12-01",
+   "precision": "day",
+   "source": "journal"
+  },
+  "39052901": {
+   "pub_date": "2024-08-01",
+   "precision": "day",
+   "source": "journal"
+  },
+  "36054621": {
+   "pub_date": "2022-11-14",
+   "precision": "day",
+   "source": "article"
+  },
+  "24569125": {
+   "pub_date": "2014-02-25",
+   "precision": "day",
+   "source": "article"
+  },
+  "41824552": {
+   "pub_date": "2026-03-13",
+   "precision": "day",
+   "source": "article"
+  },
+  "40360374": {
+   "pub_date": "2025-03-28",
+   "precision": "day",
+   "source": "article"
+  },
+  "36149449": {
+   "pub_date": "2022-10-25",
+   "precision": "day",
+   "source": "article"
+  },
+  "41713690": {
+   "pub_date": "2026-02-17",
+   "precision": "day",
+   "source": "article"
+  },
+  "31760824": {
+   "pub_date": "2019-11-01",
+   "precision": "month",
+   "source": "journal"
+  },
+  "28945902": {
+   "pub_date": "2017-11-01",
+   "precision": "day",
+   "source": "journal"
+  },
+  "36238954": {
+   "pub_date": "2022-09-06",
+   "precision": "day",
+   "source": "article"
+  },
+  "30224363": {
+   "pub_date": "2018-09-17",
+   "precision": "day",
+   "source": "article"
+  },
+  "41741298": {
+   "pub_date": "2026-01-29",
+   "precision": "day",
+   "source": "article"
   }
  }
 }
