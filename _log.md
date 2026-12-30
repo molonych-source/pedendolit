@@ -6,6 +6,27 @@ git history (33 commits to that date) and the dated sections formerly in `MEMORY
 
 ---
 
+### [2026-12-29] weekly-refresh (catch-up, cloud, Informatics Work project)
+
+First refresh since 2026-11-15. Two causes: the cloud weekly task could not reach NCBI (failed
+all 5 runs, 11-29 to 12-27), and the Mac run stopped at `check_classifier_regressions.py` because
+the sweep date on main was still 2026-10-13. The sweep had in fact run on 11-01 and 12-01; its
+results were on unmerged `claude/guideline-sweep-*` branches.
+
+- `guideline_sweep_state.json` now records the 2026-12-01 run. This records that the sweep RAN,
+  not that it was reviewed: 13 December candidates (7 accept, 6 borderline) still await
+  Christian's decision and none were added.
+- Gap fetch, Entrez window 2026-11-12 -> 2026-12-10 plus 12 PMIDs from the coverage audit,
+  merged with `--backfill` (not flagged NEW); then the normal 21-day run.
+- **217 added** (72 flagged NEW), 7 excluded in the two date-window runs; store 11174 -> 11391,
+  0 removed. 84 of 217 dates corrected.
+- `check_classifier_regressions.py` PASS; `audit_coverage.py` PASS (634 PMIDs, 0 never fetched).
+  `pedendolit-data.json` 41.1 MB of the 45 MB limit.
+- 3 PRACTICE-ALTERING: 43131056 (ISPAD 2026 DKA/HHS), 43183013 (ADA Standards 2027, children and
+  adolescents), 43191533 (pediatric insulin injection technique). 10 HIGH, 62 MODERATE, 142 LOW.
+- Classifier follow-ups: 43038348 (genetics of skeletal maturity) filed HIGH under Diabetes;
+  42900778 (low-carbohydrate diets, perinatal outcomes in women) is likely adult-only.
+
 ### [2026-11-15] weekly-refresh
 
 Scheduled run, Mac mini. Followed the current runbook path (`weekly_fetch.py`, Entrez-date
