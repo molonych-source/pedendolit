@@ -257,7 +257,8 @@ input.inl{font-size:.82em}
     <div class="hero">
       <p class="hero-q">What's new in
         <select id="c-topic" class="inl" aria-label="Topic"></select>
-        since <input type="date" id="c-since" class="inl" aria-label="Since date"/>
+        since <select id="c-mode" class="inl" aria-label="Since when"><option value="update">the last update</option><option value="date">a date</option></select>
+        <input type="date" id="c-since" class="inl" aria-label="Published since date" hidden/>
         <button type="button" class="go" id="c-go">Show articles</button>
       </p>
       <div id="c-note" role="status"></div>
@@ -277,7 +278,7 @@ input.inl{font-size:.82em}
         <select id="f-dm"><option>All</option><option>T1D</option><option>T1D·Stage</option><option>T2D</option><option>Technology</option><option>MODY/Monogenic</option><option>CFRD</option><option>GDM</option><option>Steroid-induced</option><option>General</option></select></label>
       <button type="button" class="chip" data-flag="since" id="chip-since" style="display:none">New since your last visit</button>
       <button type="button" class="chip" data-flag="mine" id="chip-mine" style="display:none">Saved only</button>
-      <button type="button" class="chip" data-flag="new">Added this week</button>
+      <button type="button" class="chip" data-flag="new" id="chip-new">New in last update</button>
       <button type="button" class="chip" data-flag="guidelines">Guidelines</button>
       <button type="button" class="chip" data-flag="board">Board-relevant</button>
       <button type="button" class="chip" data-flag="open">Open access</button>
@@ -446,6 +447,7 @@ function isoMinusDays(iso,n){const d=new Date(iso+'T00:00:00Z');d.setUTCDate(d.g
 // ---------------------------------------------------------------------------
 const LASTRUN=(D.last_run_date||'').slice(0,10)||new Date().toISOString().slice(0,10);
 const CUR_MONTH=LASTRUN.slice(0,7);
+const UPD=fmtLong(LASTRUN).replace(/, \d{4}$/,'');   // "Dec 29", shown wherever something is called new
 const TOPIC_ORDER=['Diabetes','Growth','Puberty','Thyroid','Adrenal','Obesity/Metabolic','Bone/Mineral','Pituitary',
   'Hyperinsulinism','PCOS','Genetics','DSD','Gender Medicine','Cancer Late Effects','Lipids','General Endocrinology'];
 const TOPIC_SET=new Set(ART.map(a=>a.topic));
@@ -521,21 +523,54 @@ function isNewToMe(a){
 // article's text on every keystroke was repeated work (benchmarked 2026-10-13 on
 // 11,021 articles: ~30 ms per search before, ~10-20 ms after, identical results).
 const SEARCH_TEXT=new Map();
+// Both the article text and the query go through fold(), so accents and US/UK spelling
+// do not matter: hypoglycaemia = hypoglycemia, tumour = tumor, Müllerian = Mullerian.
+function fold(s){
+  return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+    .replace(/[\u2010-\u2015]/g,'-').replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"')
+    .replace(/æ|ae/g,'e').replace(/œ|oe/g,'e')
+    .replace(/(tum|behavi|col|fav)our/g,'$1or').replace(/isation/g,'ization').replace(/centre/g,'center')
+    .replace(/\s+/g,' ');
+}
+// A search is a list of terms and an article must contain every one, in any order.
+// "Double quotes" keep words together. Terms of 1 to 3 characters must start a word,
+// so the 1 in "type 1" does not match every number that contains a 1, and PTH does not
+// match "depth". The usual prefixes still count: NCAH, NCCAH, rhPTH, iPTH, hGH, rhTSH.
+let TERMS=[];
+function setQuery(q){
+  TERMS=[];
+  fold(q).replace(/"([^"]+)"|[^\s"]+/g,(m,phrase)=>{
+    const t=(phrase||m).trim().replace(/^[,;:.()]+|[,;:.()]+$/g,'');
+    if(t)TERMS.push(t.length<=3?new RegExp('(^|[^a-z0-9])'+(/^[a-z]{2,3}$/.test(t)?'(?:nc|rh|n|r|h|i)?':'')+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')):t);
+    return '';});
+}
+function searchHit(a){
+  const t=searchText(a);
+  return TERMS.length>0&&TERMS.every(x=>typeof x==='string'?t.includes(x):x.test(t));
+}
 function searchText(a){
   let t=SEARCH_TEXT.get(a.pmid);
   if(t===undefined){
-    t=(a.title+' '+(a.authors||[]).join(' ')+' '+a.journal+' '+(a.clinical_bottom_line||'')+' '
-       +(a.tags||[]).join(' ')+' '+(a.abstract||'')).toLowerCase();
+    t=fold(a.title+' '+(a.authors||[]).join(' ')+' '+a.journal+' '+(a.study_type||'')+' '
+       +(a.clinical_bottom_line||'')+' '+(a.tags||[]).join(' ')+' '+(a.abstract||''));
     SEARCH_TEXT.set(a.pmid,t);
   }
   return t;
 }
 
+// Guidelines written for all of pediatric diabetes (the ADA children's chapter, ISPAD
+// DKA, insulin, hypoglycemia...) are typed "General", so a T1D reader never saw them.
+// The title/journal test keeps out guidelines misfiled under Diabetes, such as
+// Silver-Russell syndrome.
+function generalDmGuideline(a){
+  return a.topic==='Diabetes'&&a.diabetes_subtype==='General'&&a.study_type==='Guideline/Consensus'
+    &&/diabet|insulin|glucose|ketone|glyc(a)?emic/i.test(a.title+' '+a.journal)&&!/neonat/i.test(a.title);
+}
 function matches(a){
   if(state.topic&&a.topic!==state.topic)return false;
   if(state.topic==='Diabetes'&&state.dm!=='All'){
     if(state.dm==='Technology'){if(a.subtopic!=='Technology')return false;}
-    else if(a.diabetes_subtype!==state.dm)return false;
+    else if(a.diabetes_subtype!==state.dm&&!(state.dm==='T1D'&&generalDmGuideline(a)))return false;
   }
   if(state.sub!=='All'&&(a.subtopic||'General')!==state.sub)return false;
   if(state.age!=='All'&&!(a.age_range||[]).includes(state.age))return false;
@@ -546,7 +581,7 @@ function matches(a){
   if(state.flags.has('guidelines')&&a.study_type!=='Guideline/Consensus')return false;
   if(state.flags.has('mine')&&!savedPmids.has(a.pmid))return false;
   if(state.flags.has('since')&&!isNewToMe(a))return false;
-  if(state.q&&!searchText(a).includes(state.q.toLowerCase()))return false;
+  if(state.q&&!searchHit(a))return false;
   return true;
 }
 
@@ -586,26 +621,30 @@ function renderHome(){
     const rule=TIER_BY_KEY[lead.impact]?TIER_BY_KEY[lead.impact].dot:'var(--line)';
     return `<a class="tile" href="#/t/${encodeURIComponent(t)}" style="--rule:${rule}">
       <div class="t-head"><span class="t-name">${esc(t)}</span>${sparkSVG(t)}</div>
-      <div class="t-new${fresh.length?'':' none'}">${fresh.length?fresh.length+' new this week':'Nothing new this week'}</div>
+      <div class="t-new${fresh.length?'':' none'}">${fresh.length?fresh.length+' new':'Nothing new'} in ${UPD} update</div>
       <p class="t-lead">${esc(lead.title)}</p>
       <div class="t-foot">${arts.length.toLocaleString()} article${arts.length===1?'':'s'}</div>
     </a>`;}).join('');
   updateCatchNote();
 }
+function catchByDate(){return document.getElementById('c-mode').value==='date';}
 function catchTopic(){return document.getElementById('c-topic').value;}
 function updateCatchNote(){
-  document.getElementById('c-note').innerHTML=coverageHTML(document.getElementById('c-since').value,catchTopic());
+  document.getElementById('c-note').innerHTML=coverageHTML(catchByDate()?document.getElementById('c-since').value:'',catchTopic());
 }
 (function initCatch(){
   const sel=document.getElementById('c-topic');
   sel.innerHTML='<option value="">any topic</option>'+TOPICS.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join('');
   const dt=document.getElementById('c-since');
-  dt.max=LASTRUN;dt.value=isoMinusDays(LASTRUN,7);
+  const mode=document.getElementById('c-mode');
+  mode.options[0].textContent='the '+UPD+' update';
+  dt.max=LASTRUN;dt.value=isoMinusDays(LASTRUN,30);
+  mode.addEventListener('change',()=>{dt.hidden=!catchByDate();updateCatchNote();});
   sel.addEventListener('change',updateCatchNote);
   dt.addEventListener('input',updateCatchNote);
   document.getElementById('c-go').addEventListener('click',()=>{
     const t=sel.value, s=dt.value;
-    const qs=s?'?since='+encodeURIComponent(s):'';
+    const qs=!catchByDate()?'?new=1':s?'?since='+encodeURIComponent(s):'';
     location.hash=(t?'#/t/'+encodeURIComponent(t):'#/all')+qs;
   });
 })();
@@ -702,14 +741,24 @@ function renderQueue(){
   const fresh=shown.filter(a=>a.is_new).length;
   let sub=`${shown.length.toLocaleString()} article${shown.length===1?'':'s'}`;
   if(state.since)sub+=`, published since ${fmtLong(state.since)}`;
-  if(fresh)sub+=`. ${fresh} added this week`;
+  if(fresh)sub+=state.flags.has('new')?`, new in the ${UPD} update`:`. ${fresh} new in the ${UPD} update`;
+  if(viewNow==='queue'&&state.topic==='Diabetes'&&state.dm==='T1D'){
+    const g=shown.filter(generalDmGuideline).length;
+    if(g)sub+=`. Includes ${g} guideline${g===1?'':'s'} covering more than one type of diabetes`;
+  }
   document.getElementById('qhead').innerHTML=
     `<a class="back" href="#/">&#8249; All topics</a>
      <h1 class="qtitle">${esc(queueTitle())}</h1>
      <div class="qsub">${sub}</div>
      ${(viewNow==='search')?'':coverageHTML(state.since,state.topic)}`;
   const root=document.getElementById('groups');
-  if(!shown.length){root.innerHTML='<div class="empty">No articles match. Clear a filter or choose an earlier start date.</div>';return;}
+  if(!shown.length){
+    const filtered=state.flags.size||state.age!=='All';
+    root.innerHTML='<div class="empty">'+(state.flags.size===1&&state.flags.has('new')&&viewNow==='queue'&&state.age==='All'&&state.dm==='All'&&state.sub==='All'&&!state.since
+        ?`Nothing new here in the ${UPD} update. Turn off "New in last update" to see everything.`
+      :viewNow!=='search'?'No articles match. Clear a filter or choose an earlier start date.'
+      :filtered?'No articles match with these filters on. Clear a filter, or use fewer words.'
+      :'No article contains all of these words. Try fewer words or a different term.')+'</div>';return;}
   let html='';
   for(const t of TIERS){
     const items=shown.filter(a=>a.impact===t.key);
@@ -838,7 +887,8 @@ function cardKey(e){
 // ---------------------------------------------------------------------------
 // Routing. The hash IS the state, so Back/Forward and shared links work.
 //   #/                      landing
-//   #/t/<Topic>?since=ISO   topic queue        #/all?since=ISO   every topic
+//   #/t/<Topic>?since=ISO   topic queue (?new=1: only the last update)
+//         #/all?since=ISO   every topic
 //   #/search?q=text         search all         #/saved   #/analytics
 // ---------------------------------------------------------------------------
 function parseHash(){
@@ -894,7 +944,7 @@ function route(keepScroll){
   state.topic=null;state.q='';
   if(r.name==='t'&&TOPIC_SET.has(r.arg)){v='queue';state.topic=r.arg;}
   else if(r.name==='all'){v='queue';}
-  else if(r.name==='search'){v='search';state.q=(r.p.get('q')||'').trim();}
+  else if(r.name==='search'){v='search';state.q=(r.p.get('q')||'').trim();setQuery(state.q);}
   else if(r.name==='guidelines'){v='guidelines';}
   else if(r.name==='saved'){v='saved';}
   else if(r.name==='analytics'){v='analytics';}
@@ -907,6 +957,8 @@ function route(keepScroll){
     if(v==='search')for(const k in collapsed)collapsed[k]=false;
     lastKey=key;
   }
+  // "New in last update" lives in the address, so the home button can link to it.
+  if(v==='queue'||v==='search'){if(r.p.get('new'))state.flags.add('new');else state.flags.delete('new');}
   setView(v);
   const qbox=document.getElementById('q');
   if(v==='search'){if(document.activeElement!==qbox)qbox.value=state.q;}
@@ -940,6 +992,7 @@ document.getElementById('q').addEventListener('input',e=>{
 // queue toolbar
 document.querySelectorAll('#qtools .chip[data-flag]').forEach(c=>c.addEventListener('click',()=>{
   const f=c.dataset.flag;
+  if(f==='new'){for(const k in shownN)delete shownN[k];setParam('new',state.flags.has('new')?'':'1');return;}
   if(state.flags.has(f))state.flags.delete(f);else state.flags.add(f);
   c.classList.toggle('on',state.flags.has(f));
   for(const k in shownN)delete shownN[k];
