@@ -87,6 +87,11 @@ kept for reference only.
    It also fails when the monthly guideline sweep is more than 45 days old, judged by
    `guideline_sweep_state.json` on `main`. That file records that the sweep RAN, not that it
    was reviewed. Never edit it by hand to get past the check: copy it from a real sweep.
+6c. Run: `python3 pmc_embargo.py` (since 2026-12-30, about 30 seconds) — asks PubMed which
+   PubMed Central copies are still held back by the publisher and writes `pmc_embargo.json`,
+   so the page only says "Free full text (PMC)" when it is true. Must run after step 6 and
+   before step 7. **Not a gate:** if it fails, publish anyway and mention it in the report;
+   new subscription articles just show no free link until it next runs.
 7. Run: `python3 build_dashboard.py` to regenerate the HTML.
 8. **Publish** — the site is live, so this step is no longer optional:
    `git add -A && git commit -m "Weekly refresh <YYYY-MM-DD>" && git push`
