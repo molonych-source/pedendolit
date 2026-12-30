@@ -1,0 +1,365 @@
+{
+ "_note": "Hand-reviewed groupings for the Guidelines page; read by stamp_guidelines() in build_dashboard.py. fold: older or duplicate PMID -> [PMID shown instead, earlier|copy]. A guideline not listed here simply shows on its own row. First matching section wins; section_pmids and issuer_pmids override the patterns.",
+ "sections": {
+  "Diabetes": [
+   [
+    "DKA and ketones",
+    "ketoacid|ketone"
+   ],
+   [
+    "Screening and early-stage T1D",
+    "autoantibod|early.stage|stages? of type 1|pre-?stage|preclinical|teplizumab|early detection|beta-cell"
+   ],
+   [
+    "Pregnancy",
+    "pregnan|gestational"
+   ],
+   [
+    "Type 2 diabetes and insulin resistance",
+    "type 2|insulin resistance|prediabetes"
+   ],
+   [
+    "Monogenic, CFRD and other types",
+    "monogenic|cystic|wolfram"
+   ],
+   [
+    "Hypoglycemia",
+    "hypoglyc|neonatal glucose"
+   ],
+   [
+    "Exercise, nutrition and fasting",
+    "exercise|physical activity|nutrition|ramadan|fasting"
+   ],
+   [
+    "Surgery, hospital and sick days",
+    "surgery|perioperative|periprocedural|sick day|critically ill|hospital"
+   ],
+   [
+    "CGM and glucose targets",
+    "glucose monitor|glycemic targets|glycemia risk|glycemic control target"
+   ],
+   [
+    "Insulin, pumps and other treatments",
+    "insulin"
+   ],
+   [
+    "School, education, psychology and transition",
+    "psycholog|school|education|transition|diabetes in adolescence|preschool|reported outcomes"
+   ],
+   [
+    "Complications",
+    "complication|hypertension"
+   ],
+   [
+    "Overall care",
+    "standards of|children and adolescents:|type 1 diabetes|diabetes mellitus|limited resource|ambulatory|diabetes in limi|definition, epidemiology"
+   ]
+  ]
+ },
+ "issuers": [
+  [
+   "ISPAD",
+   "ispad|international society for pediatric and adolescent diabetes"
+  ],
+  [
+   "ADA",
+   "american diabetes association|^1[34]\\. children and adolescents"
+  ],
+  [
+   "Endocrine Society",
+   "(?<!french )(?<!pediatric )(?<!of )endocrine society(?! of| clinical practice committee)"
+  ],
+  [
+   "PES",
+   "pediatric endocrine society"
+  ],
+  [
+   "ESPE",
+   "\\bespe\\b|european society (for|of) paediatric endocrinology"
+  ],
+  [
+   "ESE",
+   "european society of endocrinology"
+  ],
+  [
+   "EASD",
+   "\\beasd\\b|european association for the study of diabetes"
+  ],
+  [
+   "AAP",
+   "american academy of pediatrics"
+  ],
+  [
+   "Endo-ERN",
+   "endo-ern|endo-european reference network|european reference network on rare endocrine"
+  ],
+  [
+   "Growth Hormone Research Society",
+   "growth hormone research society|gh research"
+  ],
+  [
+   "European Thyroid Association",
+   "european thyroid association"
+  ]
+ ],
+ "issuer_pmids": {
+  "30289543": [
+   "PES"
+  ],
+  "32810255": [
+   "PES"
+  ],
+  "38748847": [
+   "ESE",
+   "PES"
+  ],
+  "40300586": [
+   "ESPE"
+  ],
+  "43084303": [
+   "ADA"
+  ],
+  "33047169": [
+   "EASD",
+   "ISPAD"
+  ],
+  "33047481": [
+   "EASD",
+   "ISPAD"
+  ],
+  "35319491": [
+   "Growth Hormone Research Society"
+  ],
+  "31862756": [
+   "ADA"
+  ],
+  "33272083": [
+   "Endo-ERN"
+  ],
+  "40510464": [],
+  "42546728": [],
+  "41787714": [],
+  "32229598": [],
+  "37705267": [],
+  "32959490": [],
+  "35780775": [],
+  "36622115": [
+   "AAP"
+  ],
+  "38724043": [
+   "ESE",
+   "Endocrine Society"
+  ]
+ },
+ "section_pmids": {
+  "39527371": "Monogenic, CFRD and other types",
+  "38193204": "Other",
+  "42246488": "Insulin, pumps and other treatments"
+ },
+ "fold": {
+  "41358890": [
+   "43183013",
+   "earlier"
+  ],
+  "39651980": [
+   "43183013",
+   "earlier"
+  ],
+  "38078582": [
+   "43183013",
+   "earlier"
+  ],
+  "36507640": [
+   "43183013",
+   "earlier"
+  ],
+  "34964865": [
+   "43183013",
+   "earlier"
+  ],
+  "33298424": [
+   "43183013",
+   "earlier"
+  ],
+  "31862756": [
+   "43183013",
+   "earlier"
+  ],
+  "36250645": [
+   "43131056",
+   "earlier"
+  ],
+  "29900641": [
+   "43131056",
+   "earlier"
+  ],
+  "36537523": [
+   "39701064",
+   "earlier"
+  ],
+  "30058221": [
+   "39701064",
+   "earlier"
+  ],
+  "36537528": [
+   "39884260",
+   "earlier"
+  ],
+  "30039513": [
+   "39884260",
+   "earlier"
+  ],
+  "36468192": [
+   "39657603",
+   "earlier"
+  ],
+  "36537533": [
+   "39884261",
+   "earlier"
+  ],
+  "29999222": [
+   "39884261",
+   "earlier"
+  ],
+  "36161685": [
+   "39675348",
+   "earlier"
+  ],
+  "29999228": [
+   "39675348",
+   "earlier"
+  ],
+  "36177823": [
+   "39662065",
+   "earlier"
+  ],
+  "30051639": [
+   "39662065",
+   "earlier"
+  ],
+  "29869358": [
+   "36537534",
+   "earlier"
+  ],
+  "29900653": [
+   "36250644",
+   "earlier"
+  ],
+  "30039617": [
+   "36537521",
+   "earlier"
+  ],
+  "30058247": [
+   "36464988",
+   "earlier"
+  ],
+  "30062718": [
+   "36468223",
+   "earlier"
+  ],
+  "30066458": [
+   "36537532",
+   "earlier"
+  ],
+  "30084519": [
+   "36537526",
+   "earlier"
+  ],
+  "30094886": [
+   "36537525",
+   "earlier"
+  ],
+  "30133095": [
+   "36537529",
+   "earlier"
+  ],
+  "30144259": [
+   "36537530",
+   "earlier"
+  ],
+  "30175451": [
+   "36120721",
+   "earlier"
+  ],
+  "30225972": [
+   "36537518",
+   "earlier"
+  ],
+  "30226024": [
+   "36537527",
+   "earlier"
+  ],
+  "30079595": [
+   "36537531",
+   "earlier"
+  ],
+  "31659852": [
+   "36537522",
+   "earlier"
+  ],
+  "30276975": [
+   "36537524",
+   "earlier"
+  ],
+  "30295419": [
+   "39362204",
+   "earlier"
+  ],
+  "42734244": [
+   "42784528",
+   "copy"
+  ],
+  "42734653": [
+   "42784528",
+   "copy"
+  ],
+  "43191533": [
+   "42842500",
+   "copy"
+  ],
+  "39657609": [
+   "39653802",
+   "copy"
+  ],
+  "33047481": [
+   "33047169",
+   "copy"
+  ],
+  "41111054": [
+   "41266045",
+   "copy"
+  ],
+  "40652450": [
+   "40652453",
+   "copy"
+  ],
+  "38910151": [
+   "38912694",
+   "copy"
+  ],
+  "37589624": [
+   "37580314",
+   "copy"
+  ],
+  "37580861": [
+   "37580314",
+   "copy"
+  ],
+  "36183693": [
+   "36239119",
+   "copy"
+  ],
+  "41707689": [
+   "41712477",
+   "copy"
+  ],
+  "41509147": [
+   "41338999",
+   "copy"
+  ],
+  "38714321": [
+   "38724043",
+   "copy"
+  ]
+ }
+}

@@ -122,11 +122,48 @@ def mark_pmc_holds(articles, last_run):
             a["pmc_hold"] = "unknown"
 
 
+def stamp_guidelines(articles):
+    """Stamp what the Guidelines page needs onto each guideline, from guideline_groups.json:
+    gl_by (issuing societies), gl_year (edition), gl_title (title without the ISPAD series
+    name), gl_sec (section within Diabetes) and gl_of/gl_kind (folded under a newer edition,
+    or a second printing of the same statement)."""
+    try:
+        with open(os.path.join(HERE, "guideline_groups.json"), encoding="utf-8") as f:
+            cfg = json.load(f)
+    except FileNotFoundError:
+        cfg = {"sections": {}, "issuers": [], "issuer_pmids": {}, "section_pmids": {}, "fold": {}}
+    glines = {str(a["pmid"]): a for a in articles if a.get("study_type") == "Guideline/Consensus"}
+    series = re.compile(r"^(?:ISPAD|International Society for Pediatric and Adolescent Diabetes)"
+                        r" Clinical Practice (?:Consensus )?Guidelines?(?: (\d{4}))?:? *", re.I)
+    for pmid, a in glines.items():
+        title = a.get("title") or ""
+        named = " | ".join([title] + [x for x in a.get("authors") or []
+                                      if re.search(r"Association|Society|Academy", x)])
+        a["gl_by"] = cfg["issuer_pmids"].get(
+            pmid, [n for n, pat in cfg["issuers"] if re.search(pat, named, re.I)])
+        m = series.match(title)
+        ada = re.search(r"Standards of (?:Medical )?Care in Diabetes-(\d{4})", title)
+        a["gl_year"] = (m and m.group(1)) or (ada and ada.group(1)) or (a.get("pub_date") or "")[:4]
+        rest = title[m.end():].strip() if m else ""
+        if rest:
+            a["gl_title"] = rest[0].upper() + rest[1:]
+        rules = cfg["sections"].get(a.get("topic"))
+        if rules:
+            a["gl_sec"] = cfg["section_pmids"].get(pmid) or next(
+                (n for n, pat in rules if re.search(pat, title, re.I)), "Other")
+        to = cfg["fold"].get(pmid)
+        # Only fold when the newer one is really on the page and is not itself folded.
+        if to and to[0] in glines and to[0] not in cfg["fold"]:
+            a["gl_of"], a["gl_kind"] = to
+    return {t: [n for n, _ in rules] + ["Other"] for t, rules in cfg["sections"].items()}
+
+
 def build():
     with open(DATA) as f:
         store = json.load(f)
     active = [a for a in store["articles"] if not a.get("is_archived")]
     mark_pmc_holds(active, store.get("last_run_date"))
+    gl_sections = stamp_guidelines(active)
     # stamp normalized month key/label onto each article, keyed on PUBLICATION date.
     # NB: we intentionally do NOT use the Perplexity CSV entry/index date here — that
     # is when an article entered the database, which mis-buckets (e.g. a Feb article
@@ -153,6 +190,7 @@ def build():
         "last_run_date": store.get("last_run_date"),
         "count": len(active),
         "months": month_list,
+        "gl_sections": gl_sections,
         "articles": active,
     }
     data_json = json.dumps(payload, ensure_ascii=False)
@@ -293,7 +331,29 @@ input.inl{font-size:.82em}
 .ghead.gstatic{cursor:default}
 .ghead.gstatic:hover{background:transparent}
 .gnote{font-size:13px;color:var(--muted);margin:10px 0 0;max-width:70ch}
-.jump{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 16px}
+/* guidelines page: closed topics, short rows, older editions folded under the newest */
+.fld.grow{flex:1 1 240px;max-width:420px}
+.fld.grow input{width:100%;min-width:0}
+.gsec{border-top:1px solid var(--line)}
+.gsec:first-child{border-top:none}
+.gsec>.ghead{padding:11px 18px 11px 26px}
+.gsec .gname{padding:0;font-weight:600}
+.group-closed>.ghead .gchev{transform:rotate(-90deg)}
+.gsec .gbody{border-top:1px solid var(--line)}
+.gsec .fam .chead,.gsec .olderbar{padding-left:26px}
+.gsec .cbody{padding-left:26px}
+.fam{border-bottom:1px solid var(--line)}
+.fam:last-child{border-bottom:none}
+.fam .card{border-bottom:none}
+.fam .chead{padding-top:11px;padding-bottom:11px}
+.fam .bl-head{font-size:16px;margin-bottom:3px}
+.olderbar{padding:0 18px 11px}
+.olderbtn{font:inherit;font-size:12.5px;color:var(--accent);background:none;border:0;padding:3px 0;cursor:pointer;text-align:left}
+.olderbtn:hover{text-decoration:underline}
+.older{margin:0 18px 12px 26px;border-left:3px solid var(--line)}
+.gcite{font-size:13px;color:var(--ink2);margin:0 0 10px;max-width:75ch}
+.newer{font-size:12.5px;color:var(--ink2);margin:3px 0 0}
+.seg{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center}
 .morebtn{display:block;width:100%;border:0;border-top:1px solid var(--line);background:var(--soft);color:var(--ink);font:inherit;font-size:13.5px;padding:12px;cursor:pointer}
 .morebtn:hover{background:var(--line)}
 
@@ -421,6 +481,10 @@ input.inl{font-size:.82em}
   .cbody{padding:0 12px 16px}
   .chip{padding:9px 14px}
   .savebtn,.citebtn,.minibtn,.clearbtn{min-height:40px}
+  .gsec>.ghead,.gsec .fam .chead,.gsec .olderbar,.gsec .cbody{padding-left:14px}
+  .older{margin-left:12px;margin-right:0}
+  .olderbtn{min-height:36px}
+  .fld.grow{flex-basis:100%;max-width:none}
   .charts{grid-template-columns:1fr}
   .bar-row .name{width:110px}
 }
@@ -456,7 +520,7 @@ input.inl{font-size:.82em}
     <div class="hero">
       <p class="hero-q">What's new in
         <select id="c-topic" class="inl" aria-label="Topic"></select>
-        since <select id="c-mode" class="inl" aria-label="Since when"><option value="update">the last update</option><option value="date">a date</option></select>
+        since <select id="c-mode" class="inl" aria-label="Since when"><option value="update">the last update</option><option value="30d">30 days ago</option><option value="3m">3 months ago</option><option value="6m">6 months ago</option><option value="1y">1 year ago</option><option value="date">a date</option></select>
         <input type="date" id="c-since" class="inl" aria-label="Published since date" hidden/>
         <button type="button" class="go" id="c-go">Show articles</button>
       </p>
@@ -469,7 +533,14 @@ input.inl{font-size:.82em}
   <section id="v-queue" hidden>
     <div class="qhead" id="qhead"></div>
     <div class="toolbar" id="qtools">
-      <label class="fld">Published since <input type="date" id="f-since"/></label>
+      <div class="seg" role="group" aria-label="Published since">
+        <span class="fld">Published since</span>
+        <button type="button" class="chip" data-ago="30d">30 days</button>
+        <button type="button" class="chip" data-ago="3m">3 months</button>
+        <button type="button" class="chip" data-ago="6m">6 months</button>
+        <button type="button" class="chip" data-ago="1y">1 year</button>
+        <span class="fld"><input type="date" id="f-since" aria-label="Published since a date you choose"/></span>
+      </div>
       <label class="fld">Age
         <select id="f-age"><option>All</option><option>Neonatal</option><option>Infant</option><option>Child</option><option>Adolescent</option><option>Transition</option></select></label>
       <label class="fld" id="f-sub-wrap" hidden>Subtopic <select id="f-sub"></select></label>
@@ -699,7 +770,7 @@ function blInfo(a){
 // ---------------------------------------------------------------------------
 // State
 // ---------------------------------------------------------------------------
-const state={topic:null,q:'',since:'',flags:new Set(),dm:'All',age:'All',sub:'All'};
+const state={topic:null,q:'',since:'',ago:'',flags:new Set(),dm:'All',age:'All',sub:'All'};
 const defaultCollapsed=()=>({'PRACTICE-ALTERING':false,'HIGH':false,'MODERATE':false,'LOW':true});
 let collapsed=defaultCollapsed();
 const openCards=new Set();
@@ -769,6 +840,18 @@ function generalDmGuideline(a){
 // A PubMed Central copy is free to read even when the journal is not, unless the
 // publisher is holding it back (pmc_hold: a release date, or "unknown").
 const TODAY=new Date().toISOString().slice(0,10);
+// "Published since" shortcuts. The link keeps the shortcut (?since=3m), not the date, so a
+// bookmarked "last 3 months" keeps moving forward.
+const AGO={'30d':[0,30],'3m':[3,0],'6m':[6,0],'1y':[12,0]};
+function sinceDate(v){
+  if(AGO[v]){
+    const [mo,dd]=AGO[v],[y,m,d]=TODAY.split('-').map(Number);
+    if(dd)return new Date(Date.UTC(y,m-1,d-dd)).toISOString().slice(0,10);
+    const last=new Date(Date.UTC(y,m-mo,0)).getUTCDate();      // 31 May minus 3 months = 28 Feb
+    return new Date(Date.UTC(y,m-1-mo,Math.min(d,last))).toISOString().slice(0,10);
+  }
+  return /^\d{4}-\d{2}-\d{2}$/.test(v)?v:'';
+}
 function freePmc(a){return !!a.pmc_url&&(!a.pmc_hold||a.pmc_hold<=TODAY);}
 function matches(a){
   if(state.topic&&a.topic!==state.topic)return false;
@@ -834,7 +917,8 @@ function renderHome(){
 function catchByDate(){return document.getElementById('c-mode').value==='date';}
 function catchTopic(){return document.getElementById('c-topic').value;}
 function updateCatchNote(){
-  document.getElementById('c-note').innerHTML=coverageHTML(catchByDate()?document.getElementById('c-since').value:'',catchTopic());
+  const m=document.getElementById('c-mode').value;
+  document.getElementById('c-note').innerHTML=coverageHTML(catchByDate()?document.getElementById('c-since').value:sinceDate(m),catchTopic());
 }
 (function initCatch(){
   const sel=document.getElementById('c-topic');
@@ -847,8 +931,8 @@ function updateCatchNote(){
   sel.addEventListener('change',updateCatchNote);
   dt.addEventListener('input',updateCatchNote);
   document.getElementById('c-go').addEventListener('click',()=>{
-    const t=sel.value, s=dt.value;
-    const qs=!catchByDate()?'?new=1':s?'?since='+encodeURIComponent(s):'';
+    const t=sel.value, s=catchByDate()?dt.value:mode.value;
+    const qs=mode.value==='update'?'?new=1':s?'?since='+encodeURIComponent(s):'';
     location.hash=(t?'#/t/'+encodeURIComponent(t):'#/all')+qs;
   });
 })();
@@ -905,6 +989,7 @@ function cardHTML(a,opt){
   // The article title is the headline; the one-sentence takeaway sits beneath it.
   const head=`<h3 class="bl-head is-title">${isNew}${esc(a.title)}</h3>`
     +(b.weak?'':`<div class="bl-sum">${esc(headTxt)}</div>`);
+  if(opt.gl)return glCard(a,opt,{open,isNew,ab,pm,pmc,doi,noteBox,soc,tags,b});
   return `<div class="card${open?' open':''}" data-pmid="${a.pmid}">
     <div class="chead" data-card="${a.pmid}" role="button" tabindex="0" aria-expanded="${open}">
       <div class="cmain">
@@ -983,44 +1068,154 @@ function renderQueue(){
   syncSaveButtons();
 }
 // ---------------------------------------------------------------------------
-// Guidelines: every Guideline/Consensus article, grouped by topic, newest first.
-// No impact tiers here: the classifier rates every guideline Practice-Altering,
-// so the tier would say nothing.
+// Guidelines. One row per guideline: the newest edition on the site, with earlier
+// editions and second printings folded beneath it (guideline_groups.json; nothing is
+// removed). Topics start closed. Diabetes has a second level, by clinical question.
+// No impact tiers: the classifier rates every guideline Practice-Altering, so the tier
+// would say nothing.
 // ---------------------------------------------------------------------------
-// Region = who issued the guideline (classifier.guideline_regions). Multi-valued, so a
-// joint Endocrine Society / ESE guideline shows under both United States and Europe.
 const REGION_ORDER=['United States','Canada','International','Europe','Asia-Pacific','Latin America','Middle East & Africa'];
-let glRegion='All';
-function renderGuidelines(){
-  const ALLG=ART.filter(a=>a.study_type==='Guideline/Consensus');
-  const rc={};ALLG.forEach(a=>{const r=a.regions||[];(r.length?r:['Unspecified']).forEach(x=>rc[x]=(rc[x]||0)+1);});
-  const regionsShown=REGION_ORDER.filter(r=>rc[r]).concat(rc['Unspecified']?['Unspecified']:[]);
-  const inRegion=a=>glRegion==='All'||(glRegion==='Unspecified'?!(a.regions||[]).length:(a.regions||[]).includes(glRegion));
-  const G=ALLG.filter(inRegion).sort((x,y)=>(y.pub_date||'').localeCompare(x.pub_date||''));
-  const groups=TOPICS.map(t=>[t,G.filter(a=>a.topic===t)]).filter(g=>g[1].length);
+const gl={q:'',by:'',region:'',topic:'',sec:''};
+const openOlder=new Set();
+const GUIDES=ART.filter(a=>a.study_type==='Guideline/Consensus');
+// Families: the row shown (root) plus what is folded under it, newest first.
+const FAMS=(()=>{
+  const m=new Map();
+  GUIDES.forEach(a=>{if(!a.gl_of)m.set(String(a.pmid),{root:a,kids:[]});});
+  GUIDES.forEach(a=>{if(a.gl_of)m.get(String(a.gl_of)).kids.push(a);});
+  const nd=(x,y)=>(y.pub_date||'').localeCompare(x.pub_date||'');
+  const f=[...m.values()];
+  f.forEach(x=>{x.kids.sort(nd);const all=[x.root,...x.kids];
+    x.by=[...new Set(all.flatMap(a=>a.gl_by||[]))];
+    const r=[...new Set(all.flatMap(a=>a.regions||[]))];x.regions=r.length?r:['Unspecified'];});
+  return f.sort((x,y)=>nd(x.root,y.root));
+})();
+const glName=a=>a.gl_title||a.title;
+function glCard(a,opt,p){
+  const who=(a.gl_by||[]).join(', ')||a.journal_abbr||a.journal;
+  const reg=(a.regions||[]).join(', ');
+  const newer=opt.newer?`<div class="newer">Earlier edition. Newest on this site: ${esc(glName(opt.newer))} (${esc(opt.newer.gl_year)})</div>`:'';
+  return `<div class="card${p.open?' open':''}" data-pmid="${a.pmid}">
+    <div class="chead" data-card="${a.pmid}" role="button" tabindex="0" aria-expanded="${p.open}">
+      <div class="cmain"><h3 class="bl-head is-title">${p.isNew}${esc(glName(a))}</h3>
+        <div class="cmeta">${esc(who)} · ${esc(a.gl_year)}${reg?' · '+esc(reg):''}</div>${newer}</div>
+      <div class="cact">${AUTH_ON?`<button type="button" class="savebtn" data-save="${esc(a.pmid)}"></button>`:''}
+        <span class="cchev" aria-hidden="true">&#9656;</span></div>
+    </div>
+    <div class="cbody">
+      <p class="gcite">${a.gl_title?esc(a.title)+' ':''}<em>${esc(a.journal_abbr||a.journal)}</em>, ${fmtDate(a.pub_date,a.pub_date_precision)}. ${esc(authorStr(a))}</p>
+      ${p.b.weak?'':`<p class="blrest">${esc(p.b.text)}</p>`}
+      <div class="tags">${p.tags}</div>
+      ${p.noteBox}
+      ${p.ab}
+      <div class="links">${p.pm}${p.pmc}${p.doi}<span class="pmid">PMID: ${esc(a.pmid)}</span>
+        <button type="button" class="citebtn" data-cite="${esc(a.pmid)}">Copy citation</button></div>
+    </div>
+  </div>`;
+}
+function famHTML(f){
+  if(f.only)return f.only.map(a=>`<div class="fam">${cardHTML(a,{gl:1,newer:a.gl_kind==='earlier'?f.root:null})}</div>`).join('');
+  const old=f.kids.filter(a=>a.gl_kind==='earlier'), same=a=>!!a.doi&&a.doi===f.root.doi,
+    dup=f.kids.filter(a=>a.gl_kind!=='earlier'&&same(a)), cp=f.kids.filter(a=>a.gl_kind!=='earlier'&&!same(a));
+  let foot='';
+  if(f.kids.length){
+    const id=String(f.root.pmid), on=openOlder.has(id);
+    const lbl=[old.length?`${old.length} earlier edition${old.length===1?'':'s'} (${old.map(a=>esc(a.gl_year)).join(', ')})`:'',
+      dup.length?'Second PubMed record of the same article':'',
+      cp.length?`Also printed in ${[...new Set(cp.map(a=>esc(a.journal_abbr||a.journal)))].join(' and ')}`:''].filter(Boolean).join(' · ');
+    foot=`<div class="olderbar"><button type="button" class="olderbtn" data-older="${id}" aria-expanded="${on}">${on?'&#9662;':'&#9656;'} ${lbl}</button></div>
+      ${on?`<div class="older">${f.kids.map(a=>cardHTML(a,{gl:1})).join('')}</div>`:''}`;
+  }
+  return `<div class="fam">${cardHTML(f.root,{gl:1})}${foot}</div>`;
+}
+const plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
+function glHead(){
+  // Built once per visit to the page, so typing in the search box never loses focus.
+  if(document.getElementById('gl-q'))return;
+  const n={},rn={};
+  FAMS.forEach(f=>{f.by.forEach(b=>n[b]=(n[b]||0)+1);f.regions.forEach(r=>rn[r]=(rn[r]||0)+1);});
+  const bys=Object.keys(n).sort((x,y)=>n[y]-n[x]||x.localeCompare(y));
   document.getElementById('qhead').innerHTML=
     `<a class="back" href="#/">&#8249; All topics</a>
      <h1 class="qtitle">Guidelines</h1>
-     <div class="qsub">${G.length} clinical practice guidelines and consensus statements${glRegion==='All'?'':' (issuer: '+esc(glRegion)+')'} across ${groups.length} topics, newest first within each topic.</div>
-     <div class="toolbar"><label class="fld">Issued by <select id="gl-region">
-       <option value="All">All regions (${ALLG.length})</option>
-       ${regionsShown.map(r=>`<option value="${esc(r)}"${r===glRegion?' selected':''}>${esc(r)} (${rc[r]})</option>`).join('')}
-     </select></label></div>
-     <p class="gnote">Region is the society or country that issued the guideline; joint guidelines count under each. "Unspecified" means the record does not name its issuer. Covers guidelines published in the monitored journals, plus those added through the monthly guideline sweep. A guideline published elsewhere appears only if the sweep finds it.</p>
-     <div class="jump">${groups.map((g,i)=>`<button type="button" class="chip" data-jump="g-${i}">${esc(g[0])} (${g[1].length})</button>`).join('')}</div>`;
-  document.getElementById('groups').innerHTML=groups.map((g,i)=>
-    `<div class="group" id="g-${i}">
-      <div class="ghead gstatic"><span class="gname low">${esc(g[0])}</span>
-        <span class="gcount">${g[1].length} guideline${g[1].length===1?'':'s'}</span></div>
-      <div class="gbody">${g[1].map(a=>cardHTML(a)).join('')}</div>
-    </div>`).join('');
-  syncSaveButtons();
-  document.getElementById('gl-region').addEventListener('change',e=>setParam('region',e.target.value==='All'?'':e.target.value));
+     <div class="qsub" id="gl-sub" role="status"></div>
+     <div class="toolbar">
+       <label class="fld grow">Find <input type="search" id="gl-q" placeholder="e.g. DKA, Turner, ISPAD 2024" autocomplete="off"/></label>
+       <label class="fld">Issued by <select id="gl-by"><option value="">Anyone</option>${bys.map(b=>`<option value="${esc(b)}">${esc(b)} (${n[b]})</option>`).join('')}</select></label>
+       <label class="fld">Region <select id="gl-region"><option value="">All</option>${REGION_ORDER.concat('Unspecified').filter(r=>rn[r]).map(r=>`<option value="${esc(r)}">${esc(r)} (${rn[r]})</option>`).join('')}</select></label>
+       <button type="button" class="clearbtn" id="gl-clear" hidden>Clear filters</button>
+     </div>`;
+  let timer=null;
+  document.getElementById('gl-q').addEventListener('input',e=>{
+    clearTimeout(timer);const v=e.target.value.trim();
+    timer=setTimeout(()=>{if(viewNow==='guidelines')setParam('q',v);},200);});
+  document.getElementById('gl-by').addEventListener('change',e=>setParam('by',e.target.value));
+  document.getElementById('gl-region').addEventListener('change',e=>setParam('region',e.target.value));
+  document.getElementById('gl-clear').addEventListener('click',()=>{
+    clearTimeout(timer);history.replaceState(history.state,'','#/guidelines');
+    document.getElementById('gl-q').value='';route(true);document.getElementById('gl-q').focus({preventScroll:true});});
 }
-document.getElementById('qhead').addEventListener('click',e=>{
-  const j=e.target.closest('[data-jump]');
-  if(j){const el=document.getElementById(j.dataset.jump);if(el)el.scrollIntoView({block:'start'});}
-});
+function renderGuidelines(){
+  glHead();
+  const box=document.getElementById('gl-q'),by=document.getElementById('gl-by'),rg=document.getElementById('gl-region');
+  if(document.activeElement!==box)box.value=gl.q;
+  by.value=gl.by;if(by.selectedIndex<0){gl.by='';by.value='';}      // ignore an unknown value in a link
+  rg.value=gl.region==='All'?'':gl.region;if(rg.selectedIndex<0)rg.value='';gl.region=rg.value;
+  setQuery(gl.q);
+  const hit=a=>TERMS.length===0||TERMS.every(x=>{const t=searchText(a)+' '+fold((a.gl_by||[]).join(' ')+' '+a.gl_year);
+    return typeof x==='string'?t.includes(x):x.test(t);});
+  // The newest edition stands for its family. If only an older one matches the search,
+  // that one is shown, saying there is a newer edition.
+  const shown=[];
+  FAMS.forEach(f=>{
+    if(gl.by&&!f.by.includes(gl.by))return;
+    if(gl.region&&!f.regions.includes(gl.region))return;
+    if(hit(f.root))shown.push(f);
+    else{const only=f.kids.filter(hit);if(only.length)shown.push({root:f.root,kids:[],only});}
+  });
+  const folded=shown.reduce((s,f)=>s+f.kids.length,0);
+  const rows=shown.reduce((s,f)=>s+(f.only?f.only.length:1),0);
+  const groups=TOPICS.map(t=>[t,shown.filter(f=>f.root.topic===t)]).filter(g=>g[1].length);
+  const filtered=!!(gl.q||gl.by||gl.region);
+  document.getElementById('gl-clear').hidden=!filtered;
+  document.getElementById('gl-sub').textContent=`${plural(rows,'guideline')} and consensus statement${rows===1?'':'s'}`
+    +(folded?`, with ${folded} earlier edition${folded===1?' or reprint':'s and reprints'} folded beneath.`:'.')
+    +(!filtered?' Open a topic, or search.':'');
+  const n=fs=>fs.reduce((s,f)=>s+(f.only?f.only.length:1),0);
+  const all=!!gl.q||(filtered&&rows<=12);   // a search, or a short filtered list, shows it all open
+  const head=(cls,key,name,count,open,fixed)=>`<div class="ghead${fixed?' gstatic':''}"${fixed?'':` ${key} role="button" tabindex="0" aria-expanded="${open}"`}>
+      <span class="gname ${cls}">${esc(name)}</span><span class="gcount">${count}</span>${fixed?'':'<span class="gchev">&#9662;</span>'}</div>`;
+  const body=(t,fs)=>{
+    const order=(D.gl_sections||{})[t];
+    if(!order)return fs.map(famHTML).join('');
+    const secs=order.map(s=>[s,fs.filter(f=>(f.root.gl_sec||'Other')===s)]).filter(s=>s[1].length);
+    return secs.map(([s,x])=>{
+      const fixed=all||secs.length===1, open=fixed||gl.sec===s;
+      return `<div class="gsec${open?'':' group-closed'}">${head('',`data-glsec="${esc(s)}"`,s,n(x),open,fixed)}
+        ${open?`<div class="gbody">${x.map(famHTML).join('')}</div>`:''}</div>`;}).join('');
+  };
+  document.getElementById('groups').innerHTML=!groups.length
+    ?'<div class="empty">No guideline matches. Try fewer words, or clear a filter.</div>'
+    :groups.map(([t,fs])=>{
+      const fixed=all||groups.length===1, open=fixed||gl.topic===t;
+      return `<div class="group${open?'':' collapsed'}">${head('low',`data-gltopic="${esc(t)}"`,t,plural(n(fs),'guideline'),open,fixed)}
+        ${open?`<div class="gbody">${body(t,fs)}</div>`:''}</div>`;}).join('')
+    +'<p class="gnote">"Newest" means the newest edition on this site. The site holds guidelines from the monitored journals plus those found by a monthly sweep, so check the society\'s own page before relying on an edition as current. Joint guidelines count under each issuer and region.</p>';
+  syncSaveButtons();
+}
+// Open or close a topic or section, keeping keyboard focus and the header in view.
+function glToggle(gh){
+  const isT='gltopic' in gh.dataset, k=isT?'topic':'sec', v=gh.dataset[isT?'gltopic':'glsec'];
+  const on=gl[k]!==v, r=parseHash();
+  if(isT)r.p.delete('sec');
+  if(on)r.p.set(k,v);else r.p.delete(k);
+  const qs=r.p.toString();
+  history.replaceState(history.state,'','#/guidelines'+(qs?'?'+qs:''));route(true);
+  const h=[...document.querySelectorAll('#groups .ghead')].find(x=>x.dataset[isT?'gltopic':'glsec']===v);
+  if(h){h.focus({preventScroll:true});
+    const top=h.getBoundingClientRect().top, bar=document.querySelector('.top').getBoundingClientRect().bottom;
+    if(top<bar||top>innerHeight-120)window.scrollBy(0,top-bar-8);}
+}
 
 function render(){
   if(viewNow==='guidelines')renderGuidelines();
@@ -1045,7 +1240,14 @@ function cardClick(e){
     const body=more.closest('.gbody');
     body.innerHTML=rowsHTML(k,ART.filter(a=>a.impact===k&&matches(a)));
     syncSaveButtons();return;}
+  const ob=e.target.closest('.olderbtn');
+  if(ob){const id=ob.dataset.older;
+    if(openOlder.has(id))openOlder.delete(id);else openOlder.add(id);
+    renderGuidelines();
+    const b=document.querySelector('.olderbtn[data-older="'+id+'"]');if(b)b.focus({preventScroll:true});
+    return;}
   const gh=e.target.closest('.ghead');
+  if(gh&&('gltopic' in gh.dataset||'glsec' in gh.dataset)){glToggle(gh);return;}
   if(gh){const k=gh.dataset.tier;if(!k)return;
     collapsed[k]=!collapsed[k];
     const grp=gh.closest('.group');
@@ -1095,7 +1297,9 @@ function cardKey(e){
 //   #/t/<Topic>?since=ISO   topic queue (?new=1: only the last update)
 //         #/all?since=ISO   every topic
 //   #/search?q=text         search all         #/saved   #/analytics
-//   Lists also take age, type, sub, guidelines, board, open; #/guidelines takes region.
+//   since is a date or a shortcut (30d, 3m, 6m, 1y).
+//   Lists also take age, type, sub, guidelines, board, open.
+//   #/guidelines takes q, by (issuer), region, topic and sec (which group is open).
 // ---------------------------------------------------------------------------
 function parseHash(){
   const h=location.hash.replace(/^#\/?/,'');
@@ -1164,7 +1368,9 @@ function syncTools(){
     subSel.value=state.sub;
   }
   document.getElementById('f-clear').hidden=!anyFilter();
-  document.querySelectorAll('#qtools .chip').forEach(c=>c.classList.toggle('on',state.flags.has(c.dataset.flag)));
+  document.querySelectorAll('#qtools .chip').forEach(c=>{
+    const on=c.dataset.ago?c.dataset.ago===state.ago:state.flags.has(c.dataset.flag);
+    c.classList.toggle('on',on);c.setAttribute('aria-pressed',on);});
 }
 function route(keepScroll){
   const r=parseHash();
@@ -1178,7 +1384,8 @@ function route(keepScroll){
   else if(r.name==='analytics'){v='analytics';}
   const listView=(v==='queue'||v==='search');
   const since=r.p.get('since')||'';
-  state.since=(listView&&/^\d{4}-\d{2}-\d{2}$/.test(since))?since:'';
+  state.since=listView?sinceDate(since):'';
+  state.ago=state.since&&AGO[since]?since:'';
   const key=v+'|'+(state.topic||'')+'|'+state.q;
   if(key!==lastKey){      // a new list starts at the top of each group
     for(const k in shownN)delete shownN[k];
@@ -1187,7 +1394,7 @@ function route(keepScroll){
     lastKey=key;
   }
   if(listView)readFilters(r);
-  if(v==='guidelines')glRegion=r.p.get('region')||'All';
+  if(v==='guidelines')for(const k in gl)gl[k]=(r.p.get(k)||'').trim();
   setView(v);
   const qbox=document.getElementById('q');
   if(v==='search'){if(document.activeElement!==qbox)qbox.value=state.q;}
@@ -1224,6 +1431,8 @@ document.querySelectorAll('#qtools .chip[data-flag]').forEach(c=>c.addEventListe
   const on=!state.flags.has(f);
   if(MY_FLAGS.includes(f))setMyFlag(f,on);else setFilter(f,on?'1':'');
 }));
+document.querySelectorAll('#qtools .chip[data-ago]').forEach(c=>c.addEventListener('click',()=>
+  setFilter('since',state.ago===c.dataset.ago?'':c.dataset.ago)));
 document.getElementById('f-since').addEventListener('change',e=>setFilter('since',e.target.value));
 document.getElementById('f-age').addEventListener('change',e=>setFilter('age',e.target.value==='All'?'':e.target.value));
 document.getElementById('f-sub').addEventListener('change',e=>setFilter('sub',e.target.value==='All'?'':e.target.value));
