@@ -13,6 +13,8 @@ Run after build_dataset.py. The weekly scheduled task runs both in sequence.
 """
 import json, os, datetime, re, csv
 
+from article_copies import combine
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 # ---------------------------------------------------------------------------
@@ -122,25 +124,37 @@ def mark_pmc_holds(articles, last_run):
             a["pmc_hold"] = "unknown"
 
 
-def stamp_guidelines(articles):
+def stamp_guidelines(articles, lead_of):
     """Stamp what the Guidelines page needs onto each guideline, from guideline_groups.json:
     gl_by (issuing societies), gl_year (edition), gl_title (title without the ISPAD series
     name), gl_topic (topic to show it under on
-    this page, when that differs from its stored topic), gl_sec (section within the topic) and gl_of/gl_kind (folded under a newer edition,
-    or a second printing of the same statement)."""
+    this page, when that differs from its stored topic), gl_sec (section within the topic) and gl_of (folded
+    under a newer edition). Settings made for any copy of a paper apply to its one entry (lead_of)."""
     try:
         with open(os.path.join(HERE, "guideline_groups.json"), encoding="utf-8") as f:
             cfg = json.load(f)
     except FileNotFoundError:
         cfg = {"sections": {}, "issuers": [], "issuer_pmids": {}, "section_pmids": {}, "fold": {}}
+    def by_lead(table):
+        out = {}
+        for p, v in table.items():
+            if lead_of.get(p, p) == p or lead_of[p] not in table:
+                out[lead_of.get(p, p)] = v
+        return out
+
+    issuer_pmids, topic_pmids, section_pmids = (
+        by_lead(cfg.get(k, {})) for k in ("issuer_pmids", "topic_pmids", "section_pmids"))
+    # "copy" entries are handled by article_copies.py, so only earlier editions fold here.
+    fold = by_lead({p: lead_of.get(to, to) for p, (to, kind) in cfg["fold"].items() if kind == "earlier"})
     glines = {str(a["pmid"]): a for a in articles if a.get("study_type") == "Guideline/Consensus"}
     series = re.compile(r"^(?:ISPAD|International Society for Pediatric and Adolescent Diabetes)"
                         r" Clinical Practice (?:Consensus )?Guidelines?(?: (\d{4}))?:? *", re.I)
     for pmid, a in glines.items():
         title = a.get("title") or ""
-        named = " | ".join([title] + [x for x in a.get("authors") or []
+        named = " | ".join([c["title"] for c in [a] + a.get("copies", [])] +
+                           [x for c in [a] + a.get("copies", []) for x in c.get("authors") or []
                                       if re.search(r"Association|Society|Academy", x)])
-        a["gl_by"] = cfg["issuer_pmids"].get(
+        a["gl_by"] = issuer_pmids.get(
             pmid, [n for n, pat in cfg["issuers"] if re.search(pat, named, re.I)])
         m = series.match(title)
         ada = re.search(r"Standards of (?:Medical )?Care in Diabetes-(\d{4})", title)
@@ -148,17 +162,17 @@ def stamp_guidelines(articles):
         rest = title[m.end():].strip() if m else ""
         if rest:
             a["gl_title"] = rest[0].upper() + rest[1:]
-        topic = cfg.get("topic_pmids", {}).get(pmid) or a.get("topic")
+        topic = topic_pmids.get(pmid) or a.get("topic")
         if topic != a.get("topic"):
             a["gl_topic"] = topic
         rules = cfg["sections"].get(topic)
         if rules:
-            a["gl_sec"] = cfg["section_pmids"].get(pmid) or next(
+            a["gl_sec"] = section_pmids.get(pmid) or next(
                 (n for n, pat in rules if re.search(pat, title, re.I)), "Other")
-        to = cfg["fold"].get(pmid)
+        to = fold.get(pmid)
         # Only fold when the newer one is really on the page and is not itself folded.
-        if to and to[0] in glines and to[0] not in cfg["fold"]:
-            a["gl_of"], a["gl_kind"] = to
+        if to in glines and to not in fold:
+            a["gl_of"] = to
     return {t: [n for n, _ in rules] + ["Other"] for t, rules in cfg["sections"].items()}
 
 
@@ -167,7 +181,11 @@ def build():
         store = json.load(f)
     active = [a for a in store["articles"] if not a.get("is_archived")]
     mark_pmc_holds(active, store.get("last_run_date"))
-    gl_sections = stamp_guidelines(active)
+    records = len(active)
+    with open(os.path.join(HERE, "guideline_groups.json"), encoding="utf-8") as f:
+        fold = json.load(f)["fold"]
+    active, lead_of = combine(active, store.get("last_run_date") or "", fold)
+    gl_sections = stamp_guidelines(active, lead_of)
     # stamp normalized month key/label onto each article, keyed on PUBLICATION date.
     # NB: we intentionally do NOT use the Perplexity CSV entry/index date here — that
     # is when an article entered the database, which mis-buckets (e.g. a Feb article
@@ -209,7 +227,7 @@ def build():
     for out in (OUT_LOCAL, OUT_ROOT, OUT_INDEX):
         with open(out, "w", encoding="utf-8") as f:
             f.write(html_doc)
-    print(f"dashboard written: {len(active)} active articles")
+    print(f"dashboard written: {len(active)} articles from {records} PubMed records")
     check_published_sizes()
     print(f"  {OUT_LOCAL}")
     print(f"  {OUT_ROOT}")
@@ -392,6 +410,11 @@ input.inl{font-size:.82em}
 .abshead{font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--muted);margin:10px 0 4px}
 .abstext{font-size:14px;color:var(--ink);line-height:1.6;white-space:pre-wrap;max-width:75ch}
 .abstext.none{color:var(--muted);font-style:italic}
+.also{font-size:13px;color:var(--ink2);margin:10px 0 0}
+.also div{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin:5px 0 0}
+.also .citebtn{margin-left:0}
+.also a{color:var(--accent);text-decoration:none;white-space:nowrap}
+.also a:hover{text-decoration:underline}
 .links a{font-size:13px;color:var(--accent);text-decoration:none;margin-right:14px}
 .links a:hover{text-decoration:underline}
 .pmid{float:right;color:var(--muted);font-size:12px}
@@ -821,13 +844,21 @@ function setQuery(q){
 }
 function searchHit(a){
   const t=searchText(a);
-  return TERMS.length>0&&TERMS.every(x=>typeof x==='string'?t.includes(x):x.test(t));
+  return TERMS.length>0&&TERMS.every(x=>termHit(a,t,x));
+}
+// One entry can stand for several PubMed records of the same paper (article_copies.py).
+// A whole PMID finds the entry whichever record it belongs to.
+const recordsOf=a=>[a,...(a.copies||[])];
+const otherJournals=a=>(a.copies||[]).filter(c=>!c.same_article);
+function termHit(a,t,x){
+  if(typeof x!=='string')return x.test(t);
+  return t.includes(x)||(/^\d{7,8}$/.test(x)&&recordsOf(a).some(r=>String(r.pmid)===x));
 }
 function searchText(a){
   let t=SEARCH_TEXT.get(a.pmid);
   if(t===undefined){
-    t=fold(a.title+' '+(a.authors||[]).join(' ')+' '+a.journal+' '+(a.study_type||'')+' '
-       +(a.clinical_bottom_line||'')+' '+(a.tags||[]).join(' ')+' '+(a.abstract||''));
+    t=fold((a.study_type||'')+' '+(a.clinical_bottom_line||'')+' '+(a.tags||[]).join(' ')+' '
+       +recordsOf(a).map(r=>r.title+' '+(r.authors||[]).join(' ')+' '+r.journal+' '+(r.abstract||'')).join(' '));
     SEARCH_TEXT.set(a.pmid,t);
   }
   return t;
@@ -902,7 +933,7 @@ function sparkSVG(topic){
   return `<svg class="spark" width="70" height="22" viewBox="0 0 70 22" role="img" aria-label="${esc(topic)} articles per month, ${esc(monthLabel(keys[0]))} to ${esc(monthLabel(keys[11]))}">${bars}</svg>`;
 }
 function renderHome(){
-  const jr=new Set(ART.map(a=>a.journal_abbr||a.journal)).size;
+  const jr=new Set(ART.flatMap(recordsOf).map(a=>a.journal_abbr||a.journal)).size;
   document.getElementById('statline').textContent=
     `${ART.length.toLocaleString()} articles from ${jr} journals. Updated ${fmtLong(LASTRUN)}.`;
   document.getElementById('grid').innerHTML=TOPICS.map(t=>{
@@ -945,8 +976,20 @@ function updateCatchNote(){
 // Article row
 // ---------------------------------------------------------------------------
 function absText(a){
-  return `<div class="abshead">ABSTRACT</div><div class="abstext">${esc(a.abstract)}</div>`;
+  const alt=a.abstract_alt;
+  return `<div class="abshead">ABSTRACT${alt?` (from the ${esc(alt.from)} copy)`:''}</div><div class="abstext">${esc(alt?alt.text:a.abstract)}</div>`;
 }
+const doiLink=a=>a.doi_url?`<a href="${esc(a.doi_url)}" target="_blank" rel="noopener">${freePmc(a)?'Publisher page':'Full Text'} &#8599;</a>`:'';
+const pmcLink=a=>freePmc(a)?`<a href="${esc(a.pmc_url)}" target="_blank" rel="noopener">Free full text (PMC) &#8599;</a>`:'';
+const pmLink=a=>a.url?`<a href="${esc(a.url)}" target="_blank" rel="noopener">PubMed &#8599;</a>`:'';
+// The other places this paper appeared, each with its own links and citation.
+function alsoHTML(a){
+  const js=otherJournals(a), same=(a.copies||[]).filter(c=>c.same_article);
+  return (js.length?`<div class="also"><b>Also published in</b>${js.map(c=>
+      `<div><span><em>${esc(c.journal_abbr||c.journal)}</em>, ${fmtDate(c.pub_date,c.pub_date_precision)}</span>${pmLink(c)}${pmcLink(c)}${doiLink(c)}<button type="button" class="citebtn" data-cite="${esc(c.pmid)}">Copy citation</button></div>`).join('')}</div>`:'')
+    +(same.length?`<div class="also">PubMed lists this article twice. Other record:${same.map(c=>` <a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.pmid)} &#8599;</a>`).join('')}</div>`:'');
+}
+const alsoIn=a=>{const js=otherJournals(a);return js.length?'Also in '+js.map(c=>`<em>${esc(c.journal_abbr||c.journal)}</em>`).join(', '):'';};
 
 function cardHTML(a,opt){
   opt=opt||{};
@@ -955,7 +998,7 @@ function cardHTML(a,opt){
   const sub=(a.subtopic&&a.subtopic!=='General')?` · <span class="subt">${esc(a.subtopic)}</span>`:'';
   const tags=(a.tags||[]).slice(0,8).map(t=>`<span class="tag">${esc(t)}</span>`).join('');
   const soc=(a.society&&a.society.length)?`<span class="tag">${a.society.map(esc).join(', ')}</span>`:'';
-  const hasAbs=(a.abstract||'').trim().length>=40;
+  const hasAbs=!!a.abstract_alt||(a.abstract||'').trim().length>=40;
   // NB: no id= on the abstract body. The same card can be rendered twice (a topic
   // list and the Saved list), and duplicate ids would make one copy toggle the other.
   const absOpen=openAbstracts.has(a.pmid);
@@ -965,9 +1008,7 @@ function cardHTML(a,opt){
     ? `<div class="abswrap"><button class="absbtn" data-abs="${a.pmid}">${absOpen?'Hide abstract':'Show abstract'}</button>
          <div class="absbody" style="display:${absOpen?'block':'none'}">${absOpen?absText(a):''}</div></div>`
     : `<div class="abswrap"><div class="abshead">ABSTRACT</div><div class="abstext none">Abstract not available in PubMed for this record.</div></div>`;
-  const doi=a.doi_url?`<a href="${esc(a.doi_url)}" target="_blank" rel="noopener">${freePmc(a)?'Publisher page':'Full Text'} &#8599;</a>`:'';
-  const pmc=freePmc(a)?`<a href="${esc(a.pmc_url)}" target="_blank" rel="noopener">Free full text (PMC) &#8599;</a>`:'';
-  const pm=a.url?`<a href="${esc(a.url)}" target="_blank" rel="noopener">PubMed &#8599;</a>`:'';
+  const doi=doiLink(a), pmc=pmcLink(a), pm=pmLink(a), also=alsoHTML(a);
   const isNew=isNewToMe(a)?`<span title="New since your last visit" style="color:var(--accent)">&#10022; </span>`:'';
   const t=TIER_BY_KEY[a.impact];
   const tier=(opt.tier&&t)?`<span class="tierpill gname ${t.cls}">${t.label}</span> · `:'';
@@ -993,12 +1034,12 @@ function cardHTML(a,opt){
   // The article title is the headline; the one-sentence takeaway sits beneath it.
   const head=`<h3 class="bl-head is-title">${isNew}${esc(a.title)}</h3>`
     +(b.weak?'':`<div class="bl-sum">${esc(headTxt)}</div>`);
-  if(opt.gl)return glCard(a,opt,{open,isNew,ab,pm,pmc,doi,noteBox,soc,tags,b});
+  if(opt.gl)return glCard(a,opt,{open,isNew,ab,pm,pmc,doi,also,noteBox,soc,tags,b});
   return `<div class="card${open?' open':''}" data-pmid="${a.pmid}">
     <div class="chead" data-card="${a.pmid}" role="button" tabindex="0" aria-expanded="${open}">
       <div class="cmain">
         ${head}
-        <div class="cmeta">${tier}${[`<em>${esc(a.journal_abbr||a.journal)}</em>`,fmtDate(a.pub_date,a.pub_date_precision),esc(authorStr(a)),esc(a.study_type)].filter(Boolean).join(' · ')}${reg}${sub}</div>
+        <div class="cmeta">${tier}${[`<em>${esc(a.journal_abbr||a.journal)}</em>`,fmtDate(a.pub_date,a.pub_date_precision),alsoIn(a),esc(authorStr(a)),esc(a.study_type)].filter(Boolean).join(' · ')}${reg}${sub}</div>
       </div>
       <div class="cact">
         ${AUTH_ON?`<button type="button" class="savebtn" data-save="${esc(a.pmid)}"></button>`:''}
@@ -1013,6 +1054,7 @@ function cardHTML(a,opt){
       ${ab}
       <div class="links">${pm}${pmc}${doi}<span class="pmid">PMID: ${esc(a.pmid)}</span>
         <button type="button" class="citebtn" data-cite="${esc(a.pmid)}">Copy citation</button></div>
+      ${also}
     </div>
   </div>`;
 }
@@ -1073,7 +1115,7 @@ function renderQueue(){
 }
 // ---------------------------------------------------------------------------
 // Guidelines. One row per guideline: the newest edition on the site, with earlier
-// editions and second printings folded beneath it (guideline_groups.json; nothing is
+// editions folded beneath it (guideline_groups.json; nothing is
 // removed). Topics start closed. The larger topics have a second level, by clinical question.
 // No impact tiers: the classifier rates every guideline Practice-Altering, so the tier
 // would say nothing.
@@ -1102,7 +1144,7 @@ function glCard(a,opt,p){
   return `<div class="card${p.open?' open':''}" data-pmid="${a.pmid}">
     <div class="chead" data-card="${a.pmid}" role="button" tabindex="0" aria-expanded="${p.open}">
       <div class="cmain"><h3 class="bl-head is-title">${p.isNew}${esc(glName(a))}</h3>
-        <div class="cmeta">${esc(who)} · ${esc(a.gl_year)}${reg?' · '+esc(reg):''}</div>${newer}</div>
+        <div class="cmeta">${esc(who)} · ${esc(a.gl_year)}${reg?' · '+esc(reg):''}${otherJournals(a).length?` · <em>${esc(a.journal_abbr||a.journal)}</em>, also in ${otherJournals(a).map(c=>`<em>${esc(c.journal_abbr||c.journal)}</em>`).join(', ')}`:''}</div>${newer}</div>
       <div class="cact">${AUTH_ON?`<button type="button" class="savebtn" data-save="${esc(a.pmid)}"></button>`:''}
         <span class="cchev" aria-hidden="true">&#9656;</span></div>
     </div>
@@ -1114,21 +1156,17 @@ function glCard(a,opt,p){
       ${p.ab}
       <div class="links">${p.pm}${p.pmc}${p.doi}<span class="pmid">PMID: ${esc(a.pmid)}</span>
         <button type="button" class="citebtn" data-cite="${esc(a.pmid)}">Copy citation</button></div>
+      ${p.also}
     </div>
   </div>`;
 }
 function famHTML(f){
-  if(f.only)return f.only.map(a=>`<div class="fam">${cardHTML(a,{gl:1,newer:a.gl_kind==='earlier'?f.root:null})}</div>`).join('');
-  const old=f.kids.filter(a=>a.gl_kind==='earlier'), same=a=>!!a.doi&&a.doi===f.root.doi,
-    dup=f.kids.filter(a=>a.gl_kind!=='earlier'&&same(a)), cp=f.kids.filter(a=>a.gl_kind!=='earlier'&&!same(a));
+  if(f.only)return f.only.map(a=>`<div class="fam">${cardHTML(a,{gl:1,newer:f.root})}</div>`).join('');
   let foot='';
   if(f.kids.length){
-    const id=String(f.root.pmid), on=openOlder.has(id);
-    const lbl=[old.length?`${old.length} earlier edition${old.length===1?'':'s'} (${old.map(a=>esc(a.gl_year)).join(', ')})`:'',
-      dup.length?'Second PubMed record of the same article':'',
-      cp.length?`Also printed in ${[...new Set(cp.map(a=>esc(a.journal_abbr||a.journal)))].join(' and ')}`:''].filter(Boolean).join(' · ');
-    foot=`<div class="olderbar"><button type="button" class="olderbtn" data-older="${id}" aria-expanded="${on}">${on?'&#9662;':'&#9656;'} ${lbl}</button></div>
-      ${on?`<div class="older">${f.kids.map(a=>cardHTML(a,{gl:1})).join('')}</div>`:''}`;
+    const id=String(f.root.pmid), on=openOlder.has(id), old=f.kids;
+    foot=`<div class="olderbar"><button type="button" class="olderbtn" data-older="${id}" aria-expanded="${on}">${on?'&#9662;':'&#9656;'} ${old.length} earlier edition${old.length===1?'':'s'} (${old.map(a=>esc(a.gl_year)).join(', ')})</button></div>
+      ${on?`<div class="older">${old.map(a=>cardHTML(a,{gl:1})).join('')}</div>`:''}`;
   }
   return `<div class="fam">${cardHTML(f.root,{gl:1})}${foot}</div>`;
 }
@@ -1166,8 +1204,7 @@ function renderGuidelines(){
   by.value=gl.by;if(by.selectedIndex<0){gl.by='';by.value='';}      // ignore an unknown value in a link
   rg.value=gl.region==='All'?'':gl.region;if(rg.selectedIndex<0)rg.value='';gl.region=rg.value;
   setQuery(gl.q);
-  const hit=a=>TERMS.length===0||TERMS.every(x=>{const t=searchText(a)+' '+fold((a.gl_by||[]).join(' ')+' '+a.gl_year);
-    return typeof x==='string'?t.includes(x):x.test(t);});
+  const hit=a=>TERMS.length===0||TERMS.every(x=>termHit(a,searchText(a)+' '+fold((a.gl_by||[]).join(' ')+' '+a.gl_year),x));
   // The newest edition stands for its family. If only an older one matches the search,
   // that one is shown, saying there is a newer edition.
   const shown=[];
@@ -1183,7 +1220,7 @@ function renderGuidelines(){
   const filtered=!!(gl.q||gl.by||gl.region);
   document.getElementById('gl-clear').hidden=!filtered;
   document.getElementById('gl-sub').textContent=`${plural(rows,'guideline')} and consensus statement${rows===1?'':'s'}`
-    +(folded?`, with ${folded} earlier edition${folded===1?' or reprint':'s and reprints'} folded beneath.`:'.')
+    +(folded?`, with ${folded} earlier edition${folded===1?'':'s'} folded beneath.`:'.')
     +(!filtered?' Open a topic, or search.':'');
   const n=fs=>fs.reduce((s,f)=>s+(f.only?f.only.length:1),0);
   const all=!!gl.q||(filtered&&rows<=12);   // a search, or a short filtered list, shows it all open
@@ -1476,7 +1513,7 @@ function drawCharts(){
     'MODERATE':ART.filter(a=>a.impact==='MODERATE').length,
     'LOW':ART.filter(a=>a.impact==='LOW').length,
   },k=>impactDot[k]||'#888780',true);
-  distBar('chart-journal',countBy(ART,'journal_abbr'),()=>'#1d9e75');
+  distBar('chart-journal',countBy(ART.flatMap(a=>[a,...otherJournals(a)]),'journal_abbr'),()=>'#1d9e75');
   chartsDrawn=true;
 }
 
@@ -1531,7 +1568,12 @@ document.getElementById('report-form').addEventListener('submit',async e=>{
 // pmid lookup for the current week's dataset. Keys are strings: the dataset
 // stores pmid as text, Postgres returns it as a number, so both sides are
 // normalized to String() before they ever meet.
-const BY_PMID=new Map(ART.map(a=>[String(a.pmid),a]));
+const BY_PMID=new Map(ART.flatMap(recordsOf).map(a=>[String(a.pmid),a]));
+// Someone may have saved any copy of a paper. The list shows the paper's one entry, while
+// the database keeps the PMIDs they saved, so a later change to the grouping loses nothing.
+const LEAD=new Map(ART.flatMap(a=>recordsOf(a).map(r=>[String(r.pmid),String(a.pmid)])));
+const leadOf=p=>LEAD.get(String(p))||String(p);
+const savedRows=new Map();    // entry -> the PMIDs actually saved for it
 const savedPmids=new Set();   // fast membership test for the Save buttons
 let   savedOrder=[];          // display order, most recently saved first
 const savedNotes=new Map();   // pmid -> note text
@@ -1543,7 +1585,7 @@ function noteFor(p){return savedNotes.get(String(p))||'';}
 function citationText(a){
   const au=(a.authors||[]);
   const names=au.length>6?au.slice(0,6).join(', ')+', et al.':au.join(', ');
-  const yr=(a.pub_date||'').slice(0,4);
+  const yr=(a.cite_date||a.pub_date||'').slice(0,4);
   const vip=[a.volume?a.volume:'',a.issue?'('+a.issue+')':'',a.pages?':'+a.pages:''].join('');
   return [names,a.title,[a.journal_abbr||a.journal,yr].filter(Boolean).join('. '),
           vip,a.doi?'doi:'+a.doi:'','PMID: '+a.pmid].filter(Boolean).join('. ').replace(/\.\./g,'.');
@@ -1556,8 +1598,8 @@ function risRecord(a){
   if(a.title)L.push('TI  - '+a.title);
   if(a.journal)L.push('JO  - '+a.journal);
   if(a.journal_abbr)L.push('J2  - '+a.journal_abbr);
-  const yr=(a.pub_date||'').slice(0,4); if(yr)L.push('PY  - '+yr);
-  if(a.pub_date)L.push('DA  - '+a.pub_date.replace(/-/g,'/'));
+  const pd=a.cite_date||a.pub_date||'', yr=pd.slice(0,4); if(yr)L.push('PY  - '+yr);
+  if(pd)L.push('DA  - '+pd.replace(/-/g,'/'));
   if(a.volume)L.push('VL  - '+a.volume);
   if(a.issue)L.push('IS  - '+a.issue);
   if(a.pages)L.push('SP  - '+a.pages);
@@ -1622,6 +1664,7 @@ async function toggleSave(pmid){
   if(!AUTH_ON)return;
   if(!USER){openAuth('Sign in or create a free account to save articles.');return;}
   const wasSaved=savedPmids.has(pmid);
+  const rows=(savedRows.get(pmid)||[pmid]).map(Number);
   // Update the UI first, then write. If the write fails we put it back.
   if(wasSaved)delLocal(pmid); else addLocal(pmid);
   syncSaveButtons();renderSaved();
@@ -1629,13 +1672,14 @@ async function toggleSave(pmid){
     let error;
     if(wasSaved){
       ({error}=await SB.from('saved_articles').delete()
-        .eq('user_id',USER.id).eq('pmid',Number(pmid)));
+        .eq('user_id',USER.id).in('pmid',rows));
     }else{
       ({error}=await SB.from('saved_articles')
         .insert({user_id:USER.id,pmid:Number(pmid)}));
       if(error&&error.code==='23505')error=null; // already saved: not a failure
     }
     if(error)throw error;
+    if(wasSaved)savedRows.delete(pmid); else savedRows.set(pmid,[pmid]);
   }catch(err){
     if(wasSaved)addLocal(pmid); else delLocal(pmid);
     syncSaveButtons();renderSaved();
@@ -1644,14 +1688,16 @@ async function toggleSave(pmid){
 }
 
 async function loadSaved(){
-  savedPmids.clear();savedOrder=[];savedNotes.clear();
+  savedPmids.clear();savedOrder=[];savedNotes.clear();savedRows.clear();
   if(USER&&SB){
     const {data,error}=await SB.from('saved_articles')
       .select('pmid,saved_at,note').order('saved_at',{ascending:false});
     if(error)toast('Could not load your saved list: '+dbMsg(error),true);
-    else (data||[]).forEach(r=>{const p=String(r.pmid);
+    else (data||[]).forEach(r=>{const p=leadOf(r.pmid);
+      savedRows.set(p,(savedRows.get(p)||[]).concat(String(r.pmid)));
       if(!savedPmids.has(p)){savedPmids.add(p);savedOrder.push(p);}
-      if(r.note)savedNotes.set(p,r.note);});
+      const had=savedNotes.get(p);
+      if(r.note&&had!==r.note)savedNotes.set(p,had?had+'\n'+r.note:r.note);});
   }
   syncSaveButtons();renderSaved();
   // The Feed needs re-rendering too: note boxes and the "Saved" filter both
@@ -1671,7 +1717,7 @@ async function saveNote(pmid,text){
   const stat=document.querySelector('[data-notestat="'+p+'"]');
   if(stat)stat.textContent='Saving…';
   const {error}=await SB.from('saved_articles')
-    .update({note:val||null}).eq('user_id',USER.id).eq('pmid',Number(p));
+    .update({note:val||null}).eq('user_id',USER.id).in('pmid',(savedRows.get(p)||[p]).map(Number));
   if(stat){
     stat.textContent=error?'Not saved':'Saved';
     if(!error)setTimeout(()=>{if(stat)stat.textContent='';},1500);
@@ -2036,7 +2082,10 @@ document.addEventListener('click',async e=>{
 
 // ---- export the saved list ----
 function savedArticlesInDataset(){
-  return savedOrder.map(p=>BY_PMID.get(p)).filter(Boolean);
+  // Cite the copy that was saved, not the one the site happens to lead with.
+  // A second PubMed record of the same article is cited from the current record.
+  return savedOrder.map(p=>{const a=BY_PMID.get((savedRows.get(p)||[p])[0]), lead=BY_PMID.get(p);
+    return a&&a.same_article&&lead&&a.doi===lead.doi?lead:a;}).filter(Boolean);
 }
 const expRis=document.getElementById('export-ris');
 if(expRis)expRis.addEventListener('click',()=>{

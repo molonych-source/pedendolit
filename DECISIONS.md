@@ -6,6 +6,18 @@ Chronology lives in `_log.md`; current-state facts live in `MEMORY.md`.
 
 ---
 
+## One entry per paper
+
+### Copies of a paper share one entry; the datastore keeps every record — 2026-12-30 — **Active**
+**What:** `article_copies.py` combines records at page-build time. Same DOI: automatic. Different
+journals: only sets approved in `article_copies.json` (`same_paper`) or folded as `copy` in
+`guideline_groups.json`. Leading copy: free full text, then a full abstract, then the earliest.
+**Why:** a statement co-published in three journals read as three articles, and PubMed's second
+record of an article already listed was counted as new.
+**Rejected:** combining different journals automatically (title and author matching also paired
+different papers); deleting records from the store (saved lists and history point at them).
+**To find new ones:** `python3 article_copies.py` lists pairs nobody has decided yet.
+
 ## Classification & taxonomy
 
 ### Stricter peds filter kept over matching Perplexity's count — 2026-05-29 — **Active**
