@@ -1896,8 +1896,8 @@
    "pmc_url": "",
    "approved_guideline": true,
    "excluded": false,
-   "topic": "General Endocrinology",
-   "subtopic": null,
+   "topic": "Bone/Mineral",
+   "subtopic": "General",
    "regions": [
     "Europe"
    ],
@@ -1912,7 +1912,7 @@
    "board_relevant": 1,
    "sample_n": null,
    "tags": [
-    "#GeneralEndo",
+    "#BoneMineral",
     "#BoardRelevant",
     "#Guidelines"
    ],
@@ -2218,8 +2218,8 @@
    "pmc_url": "",
    "approved_guideline": true,
    "excluded": false,
-   "topic": "Puberty",
-   "subtopic": "General",
+   "topic": "Thyroid",
+   "subtopic": "Hyperthyroidism & Graves",
    "regions": [
     "Europe"
    ],
@@ -2234,7 +2234,7 @@
    "board_relevant": 1,
    "sample_n": null,
    "tags": [
-    "#Puberty",
+    "#Thyroid",
     "#BoardRelevant",
     "#Guidelines"
    ],
@@ -3997,8 +3997,8 @@
    "pmc_url": "",
    "approved_guideline": true,
    "excluded": false,
-   "topic": "Puberty",
-   "subtopic": "General",
+   "topic": "Growth",
+   "subtopic": "Short stature evaluation",
    "regions": [],
    "diabetes_subtype": null,
    "study_type": "Guideline/Consensus",
@@ -4012,9 +4012,10 @@
    "board_relevant": 1,
    "sample_n": null,
    "tags": [
-    "#Puberty",
+    "#Growth",
     "#BoardRelevant",
     "#Guidelines",
+    "#Puberty",
     "#DSD",
     "#Genetics"
    ],
@@ -4273,8 +4274,8 @@
    "pmc_url": "",
    "approved_guideline": true,
    "excluded": false,
-   "topic": "Gender Medicine",
-   "subtopic": null,
+   "topic": "Puberty",
+   "subtopic": "Pubertal timing & physiology",
    "regions": [
     "International"
    ],
@@ -4290,10 +4291,10 @@
    "board_relevant": 1,
    "sample_n": null,
    "tags": [
-    "#GenderMedicine",
+    "#Puberty",
     "#BoardRelevant",
     "#Guidelines",
-    "#Puberty"
+    "#GenderMedicine"
    ],
    "access": "Subscription",
    "clinical_bottom_line": "Thus, this paper should be considered a narrative review on GnRHa utilization in precocious puberty and other clinical situations. These changes are reviewed not only to point out deficiencies in the literature but also to stimulate future studies and publications in this area.",
@@ -7713,8 +7714,8 @@
    "pmc_url": "",
    "approved_guideline": true,
    "excluded": false,
-   "topic": "Puberty",
-   "subtopic": "General",
+   "topic": "PCOS",
+   "subtopic": null,
    "regions": [
     "United States"
    ],
@@ -7729,10 +7730,9 @@
    "board_relevant": 1,
    "sample_n": null,
    "tags": [
-    "#Puberty",
+    "#PCOS",
     "#BoardRelevant",
-    "#Guidelines",
-    "#PCOS"
+    "#Guidelines"
    ],
    "access": "Subscription",
    "clinical_bottom_line": "Before initiation of any medical therapy, expectations of treatment should be discussed with the patient. Anticipatory guidance is critical to help patients understand the timeline for expected responses to therapy.",
@@ -91512,8 +91512,8 @@
    "pmc_url": "",
    "approved_guideline": true,
    "excluded": false,
-   "topic": "Adrenal",
-   "subtopic": "General",
+   "topic": "Bone/Mineral",
+   "subtopic": "Skeletal Fragility",
    "regions": [
     "United States"
    ],
@@ -91528,10 +91528,9 @@
    "board_relevant": 1,
    "sample_n": null,
    "tags": [
-    "#Adrenal",
+    "#BoneMineral",
     "#BoardRelevant",
-    "#Guidelines",
-    "#BoneMineral"
+    "#Guidelines"
    ],
    "access": "Subscription",
    "clinical_bottom_line": "Given the heterogenous comorbidities and needs of individual HCT recipients, answers to FAQs in this article should be considered general recommendations, with good medical practice and judgment ultimately dictating care of individual patients. Readers are referred to the Supplementary Material for answers to additional FAQs that did not make the core set.",
@@ -115860,8 +115859,8 @@
    "pmc_url": "",
    "approved_guideline": true,
    "excluded": false,
-   "topic": "General Endocrinology",
-   "subtopic": null,
+   "topic": "Bone/Mineral",
+   "subtopic": "General",
    "regions": [
     "Europe"
    ],
@@ -115876,7 +115875,7 @@
    "board_relevant": 1,
    "sample_n": null,
    "tags": [
-    "#GeneralEndo",
+    "#BoneMineral",
     "#BoardRelevant",
     "#Guidelines"
    ],
@@ -118844,8 +118843,8 @@
    "pmc_url": "",
    "approved_guideline": true,
    "excluded": false,
-   "topic": "Genetics",
-   "subtopic": null,
+   "topic": "Puberty",
+   "subtopic": "Delayed puberty & hypogonadism",
    "regions": [
     "Europe"
    ],
@@ -118861,7 +118860,7 @@
    "board_relevant": 1,
    "sample_n": null,
    "tags": [
-    "#Genetics",
+    "#Puberty",
     "#BoardRelevant",
     "#Guidelines",
     "#DSD"
@@ -203994,8 +203993,8 @@
    "doi_url": "https://doi.org/10.1038/s41574-021-00492-3",
    "pmc_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8205850/",
    "excluded": false,
-   "topic": "Genetics",
-   "subtopic": null,
+   "topic": "Adrenal",
+   "subtopic": "Adrenal tumors & Cushing",
    "regions": [
     "International"
    ],
@@ -204010,9 +204009,10 @@
    "board_relevant": 1,
    "sample_n": null,
    "tags": [
-    "#Genetics",
+    "#Adrenal",
     "#BoardRelevant",
-    "#Guidelines"
+    "#Guidelines",
+    "#Genetics"
    ],
    "access": "Subscription",
    "clinical_bottom_line": "This Consensus Statement focuses on the management of asymptomatic SDHx mutation carriers and provides clinicians with much-needed guidance. The standardization of practice will enable prospective studies in the near future.",
@@ -396963,12 +396963,12 @@
    "doi_url": "https://doi.org/10.1111/pedi.13441",
    "pmc_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10107778/",
    "excluded": false,
-   "topic": "General Endocrinology",
+   "topic": "Diabetes",
    "subtopic": null,
    "regions": [
     "International"
    ],
-   "diabetes_subtype": null,
+   "diabetes_subtype": "General",
    "study_type": "Guideline/Consensus",
    "ev_level": 1,
    "impact": "PRACTICE-ALTERING",
@@ -396981,7 +396981,7 @@
    "board_relevant": 1,
    "sample_n": null,
    "tags": [
-    "#GeneralEndo",
+    "#Diabetes",
     "#BoardRelevant",
     "#Guidelines"
    ],
@@ -450284,8 +450284,8 @@
    "pmc_url": "",
    "approved_guideline": true,
    "excluded": false,
-   "topic": "Adrenal",
-   "subtopic": "General",
+   "topic": "Bone/Mineral",
+   "subtopic": "Skeletal Fragility",
    "regions": [
     "Latin America"
    ],
@@ -450300,10 +450300,9 @@
    "board_relevant": 1,
    "sample_n": null,
    "tags": [
-    "#Adrenal",
+    "#BoneMineral",
     "#BoardRelevant",
-    "#Guidelines",
-    "#BoneMineral"
+    "#Guidelines"
    ],
    "access": "Subscription",
    "clinical_bottom_line": "Conclusion. These recommendations provide guidance for clinicians who must make decisions concerning pediatric patients undergoing treatment with GC.",
@@ -473984,8 +473983,8 @@
    "pmc_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10904512/",
    "approved_guideline": true,
    "excluded": false,
-   "topic": "Genetics",
-   "subtopic": null,
+   "topic": "Bone/Mineral",
+   "subtopic": "Phosphate/FGF23",
    "regions": [
     "Europe"
    ],
@@ -474000,9 +473999,10 @@
    "board_relevant": 1,
    "sample_n": null,
    "tags": [
-    "#Genetics",
+    "#BoneMineral",
     "#BoardRelevant",
-    "#Guidelines"
+    "#Guidelines",
+    "#Genetics"
    ],
    "access": "Subscription",
    "clinical_bottom_line": "Repeated blood measurements are thus necessary. The molecular analysis is then mandatory to confirm the diagnosis and for genetic counseling.",
@@ -495138,8 +495138,8 @@
    "doi_url": "https://doi.org/10.1038/s41574-023-00926-0",
    "pmc_url": "",
    "excluded": false,
-   "topic": "Genetics",
-   "subtopic": null,
+   "topic": "Adrenal",
+   "subtopic": "Adrenal tumors & Cushing",
    "regions": [
     "International"
    ],
@@ -495154,9 +495154,10 @@
    "board_relevant": 1,
    "sample_n": null,
    "tags": [
-    "#Genetics",
+    "#Adrenal",
     "#BoardRelevant",
-    "#Guidelines"
+    "#Guidelines",
+    "#Genetics"
    ],
    "access": "Subscription",
    "clinical_bottom_line": "The treatment of metastases is challenging and relies on either local or systemic therapies, or sometimes both. This Consensus statement should help guide clinicians in the diagnosis and management of patients with SDHB PPGLs.",
@@ -501376,12 +501377,12 @@
    "pmc_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11000513/",
    "approved_guideline": true,
    "excluded": false,
-   "topic": "Diabetes",
-   "subtopic": "General",
+   "topic": "Obesity/Metabolic",
+   "subtopic": null,
    "regions": [
     "Asia-Pacific"
    ],
-   "diabetes_subtype": "T2D",
+   "diabetes_subtype": null,
    "study_type": "Guideline/Consensus",
    "ev_level": 1,
    "impact": "PRACTICE-ALTERING",
@@ -501393,10 +501394,10 @@
    "board_relevant": 1,
    "sample_n": null,
    "tags": [
-    "#Diabetes",
+    "#Obesity",
     "#BoardRelevant",
     "#Guidelines",
-    "#Obesity"
+    "#Diabetes"
    ],
    "access": "Subscription",
    "clinical_bottom_line": "Childhood obesity can then be prevented and treated using an appropriate treatment goal and safe and effective treatment strategies. This article summarizes the clinical practice guidelines for obesity in children and adolescents that are included in the 8th edition of the Clinical Practice Guidelines for Obesity of the Korean Society for the Study of Obesity.",
@@ -543354,12 +543355,12 @@
    "doi_url": "https://doi.org/10.1210/clinem/dgae312",
    "pmc_url": "",
    "excluded": false,
-   "topic": "Diabetes",
-   "subtopic": "General",
+   "topic": "Bone/Mineral",
+   "subtopic": "Vitamin D/Rickets",
    "regions": [
     "United States"
    ],
-   "diabetes_subtype": "General",
+   "diabetes_subtype": null,
    "study_type": "Guideline/Consensus",
    "ev_level": 1,
    "impact": "PRACTICE-ALTERING",
@@ -543374,7 +543375,7 @@
    "board_relevant": 1,
    "sample_n": null,
    "tags": [
-    "#Diabetes",
+    "#BoneMineral",
     "#BoardRelevant",
     "#Guidelines"
    ],
@@ -564432,8 +564433,8 @@
    "pmc_url": "",
    "approved_guideline": true,
    "excluded": false,
-   "topic": "Genetics",
-   "subtopic": null,
+   "topic": "Adrenal",
+   "subtopic": "Adrenal tumors & Cushing",
    "regions": [
     "International"
    ],
@@ -564449,7 +564450,7 @@
    "board_relevant": 1,
    "sample_n": null,
    "tags": [
-    "#Genetics",
+    "#Adrenal",
     "#BoardRelevant",
     "#Guidelines"
    ],
@@ -571142,8 +571143,8 @@
    "pmc_url": "",
    "approved_guideline": true,
    "excluded": false,
-   "topic": "Genetics",
-   "subtopic": null,
+   "topic": "Puberty",
+   "subtopic": "General",
    "regions": [
     "Latin America"
    ],
@@ -571159,7 +571160,7 @@
    "board_relevant": 1,
    "sample_n": null,
    "tags": [
-    "#Genetics",
+    "#Puberty",
     "#BoardRelevant",
     "#Guidelines"
    ],
@@ -578494,7 +578495,7 @@
    "pmc_url": "",
    "approved_guideline": true,
    "excluded": false,
-   "topic": "PCOS",
+   "topic": "Obesity/Metabolic",
    "subtopic": null,
    "regions": [
     "Europe"
@@ -578511,11 +578512,11 @@
    "board_relevant": 1,
    "sample_n": null,
    "tags": [
-    "#PCOS",
+    "#Obesity",
     "#BoardRelevant",
     "#Guidelines",
     "#Diabetes",
-    "#Obesity",
+    "#PCOS",
     "#Lipids"
    ],
    "access": "Subscription",
@@ -587690,8 +587691,8 @@
    "pmc_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11541088/",
    "approved_guideline": true,
    "excluded": false,
-   "topic": "Growth",
-   "subtopic": "General",
+   "topic": "Bone/Mineral",
+   "subtopic": "Vitamin D/Rickets",
    "regions": [
     "Asia-Pacific"
    ],
@@ -587706,10 +587707,9 @@
    "board_relevant": 1,
    "sample_n": null,
    "tags": [
-    "#Growth",
+    "#BoneMineral",
     "#BoardRelevant",
-    "#Guidelines",
-    "#BoneMineral"
+    "#Guidelines"
    ],
    "access": "Subscription",
    "clinical_bottom_line": "In children with resistant calciopenic rickets and sufficient serum 25OHD levels, serum 1,25(OH)2D concentration should be tested. 1,25(OH)2 D and fibroblast growth factor 23 estimation is useful for certain forms of phosphopenic rickets.",
@@ -591206,8 +591206,8 @@
    "doi_url": "https://doi.org/10.1093/ejendo/lvae146",
    "pmc_url": "",
    "excluded": false,
-   "topic": "Adrenal",
-   "subtopic": "General",
+   "topic": "Bone/Mineral",
+   "subtopic": "Skeletal Fragility",
    "regions": [
     "Europe"
    ],
@@ -591222,10 +591222,9 @@
    "board_relevant": 1,
    "sample_n": null,
    "tags": [
-    "#Adrenal",
+    "#BoneMineral",
     "#BoardRelevant",
-    "#Guidelines",
-    "#BoneMineral"
+    "#Guidelines"
    ],
    "access": "Subscription",
    "clinical_bottom_line": "(5) Follow-up and monitoring (R19-25): in patients receiving anti-osteoporosis treatment, monitoring of clinical risk factors (eg, history of fragility fracture), systematic vertebral imaging, fall risk, BMD measurement using DXA, and biochemical testing should be performed regularly during follow-up. The new, evidence-based recommendations by the ECTS for the prevention and treatment of GIOP provide clear and pragmatic advice to all health practitioners especially those who are not bone specialists.",
@@ -600021,12 +600020,12 @@
    "doi_url": "https://doi.org/10.1159/000543154",
    "pmc_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11854966/",
    "excluded": false,
-   "topic": "General Endocrinology",
+   "topic": "Diabetes",
    "subtopic": null,
    "regions": [
     "International"
    ],
-   "diabetes_subtype": null,
+   "diabetes_subtype": "General",
    "study_type": "Guideline/Consensus",
    "ev_level": 1,
    "impact": "PRACTICE-ALTERING",
@@ -600039,7 +600038,7 @@
    "board_relevant": 1,
    "sample_n": null,
    "tags": [
-    "#GeneralEndo",
+    "#Diabetes",
     "#BoardRelevant",
     "#Guidelines"
    ],
@@ -634107,12 +634106,12 @@
    "pmc_url": "",
    "approved_guideline": true,
    "excluded": false,
-   "topic": "Diabetes",
-   "subtopic": "General",
+   "topic": "Cancer Late Effects",
+   "subtopic": null,
    "regions": [
     "International"
    ],
-   "diabetes_subtype": "General",
+   "diabetes_subtype": null,
    "study_type": "Guideline/Consensus",
    "ev_level": 1,
    "impact": "PRACTICE-ALTERING",
@@ -634124,7 +634123,7 @@
    "board_relevant": 1,
    "sample_n": null,
    "tags": [
-    "#Diabetes",
+    "#CancerLateEffects",
     "#BoardRelevant",
     "#Guidelines",
     "#Obesity"
@@ -634764,8 +634763,8 @@
    "pmc_url": "",
    "approved_guideline": true,
    "excluded": false,
-   "topic": "Puberty",
-   "subtopic": "General",
+   "topic": "Cancer Late Effects",
+   "subtopic": null,
    "regions": [
     "United States"
    ],
@@ -634781,7 +634780,7 @@
    "board_relevant": 1,
    "sample_n": null,
    "tags": [
-    "#Puberty",
+    "#CancerLateEffects",
     "#BoardRelevant",
     "#Guidelines"
    ],
@@ -646654,8 +646653,8 @@
    "doi_url": "https://doi.org/10.1159/000546146",
    "pmc_url": "",
    "excluded": false,
-   "topic": "Pituitary",
-   "subtopic": "General",
+   "topic": "Cancer Late Effects",
+   "subtopic": null,
    "regions": [
     "Europe"
    ],
@@ -646673,7 +646672,7 @@
    "board_relevant": 1,
    "sample_n": null,
    "tags": [
-    "#Pituitary",
+    "#CancerLateEffects",
     "#BoardRelevant",
     "#Guidelines",
     "#Thyroid",
@@ -655767,8 +655766,8 @@
    "pmc_url": "",
    "approved_guideline": true,
    "excluded": false,
-   "topic": "Pituitary",
-   "subtopic": "General",
+   "topic": "Growth",
+   "subtopic": "GH deficiency & therapy",
    "regions": [
     "International"
    ],
@@ -655783,9 +655782,10 @@
    "board_relevant": 1,
    "sample_n": 18,
    "tags": [
-    "#Pituitary",
+    "#Growth",
     "#BoardRelevant",
-    "#Guidelines"
+    "#Guidelines",
+    "#Pituitary"
    ],
    "access": "Subscription",
    "clinical_bottom_line": "Consensus on the GHD diagnosis was lower in pediatric practice, mainly with respect to choice and interpretation of GH stimulation tests.",
@@ -675936,8 +675936,8 @@
    "doi_url": "https://doi.org/10.1159/000547292",
    "pmc_url": "",
    "excluded": false,
-   "topic": "General Endocrinology",
-   "subtopic": null,
+   "topic": "Bone/Mineral",
+   "subtopic": "General",
    "regions": [],
    "diabetes_subtype": null,
    "study_type": "Guideline/Consensus",
@@ -675950,7 +675950,7 @@
    "board_relevant": 1,
    "sample_n": null,
    "tags": [
-    "#GeneralEndo",
+    "#BoneMineral",
     "#BoardRelevant",
     "#Guidelines"
    ],
@@ -695488,8 +695488,8 @@
    "pmc_url": "",
    "approved_guideline": true,
    "excluded": false,
-   "topic": "Growth",
-   "subtopic": "General",
+   "topic": "Obesity/Metabolic",
+   "subtopic": null,
    "regions": [
     "Latin America"
    ],
@@ -695505,10 +695505,9 @@
    "board_relevant": 1,
    "sample_n": null,
    "tags": [
-    "#Growth",
+    "#Obesity",
     "#BoardRelevant",
-    "#Guidelines",
-    "#Obesity"
+    "#Guidelines"
    ],
    "access": "Subscription",
    "clinical_bottom_line": "There is a lack of uniformity in diagnosing overweight and obesity in Latin America, especially in the choice of growth charts and cutoff points for the pediatric population.",
@@ -720688,7 +720687,7 @@
    "pmc_url": "",
    "approved_guideline": true,
    "excluded": false,
-   "topic": "Genetics",
+   "topic": "DSD",
    "subtopic": null,
    "regions": [
     "Asia-Pacific"
@@ -720704,9 +720703,10 @@
    "board_relevant": 1,
    "sample_n": null,
    "tags": [
-    "#Genetics",
+    "#DSD",
     "#BoardRelevant",
-    "#Guidelines"
+    "#Guidelines",
+    "#Genetics"
    ],
    "access": "Subscription",
    "clinical_bottom_line": "",
@@ -729915,12 +729915,12 @@
    "doi_url": "https://doi.org/10.1159/000549927",
    "pmc_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12810963/",
    "excluded": false,
-   "topic": "General Endocrinology",
+   "topic": "Diabetes",
    "subtopic": null,
    "regions": [
     "International"
    ],
-   "diabetes_subtype": null,
+   "diabetes_subtype": "General",
    "study_type": "Guideline/Consensus",
    "ev_level": 1,
    "impact": "PRACTICE-ALTERING",
@@ -729933,7 +729933,7 @@
    "board_relevant": 1,
    "sample_n": null,
    "tags": [
-    "#GeneralEndo",
+    "#Diabetes",
     "#BoardRelevant",
     "#Guidelines"
    ],
@@ -758851,8 +758851,8 @@
    "pmc_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13451516/",
    "approved_guideline": true,
    "excluded": false,
-   "topic": "General Endocrinology",
-   "subtopic": null,
+   "topic": "Puberty",
+   "subtopic": "General",
    "regions": [
     "Europe"
    ],
@@ -758870,7 +758870,7 @@
    "board_relevant": 1,
    "sample_n": null,
    "tags": [
-    "#GeneralEndo",
+    "#Puberty",
     "#BoardRelevant",
     "#Guidelines"
    ],
@@ -838393,12 +838393,12 @@
    "doi_url": "https://doi.org/10.1038/s41574-026-01303-3",
    "pmc_url": "",
    "excluded": false,
-   "topic": "Diabetes",
-   "subtopic": "General",
+   "topic": "Growth",
+   "subtopic": "Syndromic short stature",
    "regions": [
     "International"
    ],
-   "diabetes_subtype": "General",
+   "diabetes_subtype": null,
    "study_type": "Guideline/Consensus",
    "ev_level": 1,
    "impact": "PRACTICE-ALTERING",
@@ -838409,10 +838409,9 @@
    "board_relevant": 1,
    "sample_n": null,
    "tags": [
-    "#Diabetes",
+    "#Growth",
     "#BoardRelevant",
     "#Guidelines",
-    "#Growth",
     "#Genetics"
    ],
    "access": "Subscription",
@@ -838538,7 +838537,7 @@
    "pmc_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13601914/",
    "approved_guideline": true,
    "excluded": false,
-   "topic": "General Endocrinology",
+   "topic": "Genetics",
    "subtopic": null,
    "regions": [
     "International"
@@ -838554,7 +838553,7 @@
    "board_relevant": 1,
    "sample_n": null,
    "tags": [
-    "#GeneralEndo",
+    "#Genetics",
     "#BoardRelevant",
     "#Guidelines"
    ],
@@ -841796,12 +841795,12 @@
    "pmc_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13627016/",
    "approved_guideline": true,
    "excluded": false,
-   "topic": "Diabetes",
-   "subtopic": "General",
+   "topic": "Growth",
+   "subtopic": "Syndromic short stature",
    "regions": [
     "Middle East & Africa"
    ],
-   "diabetes_subtype": "General",
+   "diabetes_subtype": null,
    "study_type": "Guideline/Consensus",
    "ev_level": 1,
    "impact": "PRACTICE-ALTERING",
@@ -841813,7 +841812,7 @@
    "board_relevant": 1,
    "sample_n": null,
    "tags": [
-    "#Diabetes",
+    "#Growth",
     "#Transition",
     "#BoardRelevant",
     "#Guidelines",
