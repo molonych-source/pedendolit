@@ -3,6 +3,21 @@
 This is the procedure the weekly scheduled task follows. It replaces the old
 Perplexity `peds_endo_weekly_update.py` cron. Everything runs inside Claude/Cowork.
 
+## Where this runs (since 2026-12-30)
+Both jobs are cloud scheduled tasks in Christian's "Informatics Work" Claude project, and report
+in its "Move pedsendobrief workflow here" thread:
+- **Weekly refresh:** Sundays, 8:33 AM Eastern.
+- **Monthly guideline sweep:** the 1st, 7:41 AM Eastern.
+
+The Mac mini task and the older cloud task "Pedendolit weekly refresh (cloud)" are switched off.
+**Keep only one weekly task on:** two can both publish. A run that finds this week's refresh
+already on `main` must stop.
+
+**If a week is missed:** the normal fetch only looks back 21 days. Fetch the gap first
+(`weekly_fetch.py --mindate <last refresh minus 3 days> --maxdate <today minus 19 days>
+--out backfill_raw.json`), merge it with `build_dataset.py --raw backfill_raw.json --backfill`,
+then do the normal run and `audit_coverage.py`.
+
 ## Which model to run this on
 The weekly refresh and the monthly guideline sweep are **mechanical**: search, fetch,
 merge, rebuild. There is no design judgment in them, and nearly all their cost is
@@ -69,7 +84,9 @@ kept for reference only.
    publication dates against PubMed. Skipping it left 354 articles with dates like
    `2026-Aug-13` between August and October 2026.
 6b. Run: `python3 check_classifier_regressions.py` — must exit 0 before committing.
-   It also fails when the monthly guideline sweep is more than 45 days old.
+   It also fails when the monthly guideline sweep is more than 45 days old, judged by
+   `guideline_sweep_state.json` on `main`. That file records that the sweep RAN, not that it
+   was reviewed. Never edit it by hand to get past the check: copy it from a real sweep.
 7. Run: `python3 build_dashboard.py` to regenerate the HTML.
 8. **Publish** — the site is live, so this step is no longer optional:
    `git add -A && git commit -m "Weekly refresh <YYYY-MM-DD>" && git push`
@@ -125,6 +142,12 @@ AND (endocrin*[tiab] OR diabetes[tiab] OR thyroid[tiab] OR puberty[tiab]
 7. `python3 apply_approvals.py` (defaults to `~/Downloads/approved_pmids.json`), then the
    three commands it prints: `build_dataset.py --raw guideline_approved_raw.json`,
    `merge_raw_sources.py`, `build_dashboard.py`.
+
+**Record the run on `main` every month (since 2026-12-30).** Sweep results stay on the branch
+`claude/guideline-sweep-YYYY-MM` until Christian decides, but `guideline_sweep_state.json` from
+that branch is committed to `main` straight away, alone. In Nov and Dec 2026 it stayed on the
+branches, so the 45-day check failed and the site went six weeks without an update. Pending
+guidelines are never merged by this; the weekly report says how many are waiting.
 
 Approving a guideline from an unmonitored journal is a deliberate, per-article choice.
 If one journal keeps producing keepers, that is the signal to add it to `journals.json`

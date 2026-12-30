@@ -2600,6 +2600,36 @@
    "reason": "erratum/retraction",
    "first_seen": "2026-11-15",
    "title": "Author Correction: Early prediction of transient versus permanent congenital hypothyroidism: a retrospective cohort stud"
+  },
+  "43162236": {
+   "reason": "hard-exclude:dialysis",
+   "first_seen": "2026-12-29",
+   "title": "Destructive Thyroiditis Mimicking Graves' Disease in Three Pediatric Patients: Diagnostic Challenges and Clinical Course"
+  },
+  "43178258": {
+   "reason": "adult-only",
+   "first_seen": "2026-12-29",
+   "title": "Differentiated thyroid carcinoma in older adults: clinicopathological features, treatment patterns, and outcomes."
+  },
+  "43201102": {
+   "reason": "adult-only",
+   "first_seen": "2026-12-29",
+   "title": "Case Report: Significant bone mineral density improvement following sequential romosozumab-denosumab therapy in a postme"
+  },
+  "43208772": {
+   "reason": "hard-exclude:dialysis",
+   "first_seen": "2026-12-29",
+   "title": "Neighborhood socioeconomic status, bone, and vitamin D nutritional status markers in the Chronic Kidney Disease in Child"
+  },
+  "43246656": {
+   "reason": "hard-exclude:zebrafish",
+   "first_seen": "2026-12-29",
+   "title": "A systematic review of glyphosate and glyphosate-based herbicides as endocrine disruptors in fish."
+  },
+  "43246845": {
+   "reason": "hard-exclude:ivf",
+   "first_seen": "2026-12-29",
+   "title": "Association of IVF/ICSI conception with preterm birth in singleton pregnancies complicated by diabetes."
   }
  }
 }
