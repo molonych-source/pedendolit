@@ -102,10 +102,31 @@ OUT_ROOT = os.path.normpath(os.path.join(HERE, "..", "..", "PedEndoLit-Dashboard
 OUT_INDEX = os.path.join(HERE, "index.html")
 
 
+def mark_pmc_holds(articles, last_run):
+    """Stamp pmc_hold on articles whose PMC copy is not free yet (see pmc_embargo.py):
+    a release date, or "unknown" for a recent subscription article not checked so far."""
+    try:
+        with open(os.path.join(HERE, "pmc_embargo.json")) as f:
+            info = json.load(f)
+    except FileNotFoundError:
+        info = {"checked_through": "", "embargo": {}}
+    recent = str(int((last_run or "2020")[:4]) - 2)
+    for a in articles:
+        if not a.get("pmc_url"):
+            continue
+        hold = info["embargo"].get(str(a["pmid"]))
+        if hold:
+            a["pmc_hold"] = hold
+        elif (a.get("access") != "Open" and a.get("pub_date", "") >= recent
+              and (a.get("review_date") or "9999") > info["checked_through"]):
+            a["pmc_hold"] = "unknown"
+
+
 def build():
     with open(DATA) as f:
         store = json.load(f)
     active = [a for a in store["articles"] if not a.get("is_archived")]
+    mark_pmc_holds(active, store.get("last_run_date"))
     # stamp normalized month key/label onto each article, keyed on PUBLICATION date.
     # NB: we intentionally do NOT use the Perplexity CSV entry/index date here — that
     # is when an article entered the database, which mis-buckets (e.g. a Feb article
@@ -190,14 +211,15 @@ HTML_TEMPLATE = r"""<!doctype html>
   --high:#0c447c; --high-bg:#e6f1fb; --high-dot:#378add;
   --mod:#854f0b; --mod-bg:#faeeda; --mod-dot:#ba7517;
   --low:#5f5e5a; --low-bg:#f1efe8; --low-dot:#888780;
-  --accent:#0f6e56; --accent-bg:#e1f5ee;
+  --accent:#0f6e56; --accent-bg:#e1f5ee; --on-accent:#fff;
   --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
   --sans:"Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
 }
 @media (prefers-color-scheme: dark){
   :root{ --bg:#1a1916; --surface:#26241f; --ink:#ece9e1; --ink2:#cfccc3; --muted:#a3a098; --line:#3a382f; --soft:#2c2a25;
     --pa-bg:#3a1d12; --high-bg:#0c2438; --mod-bg:#3a2a10; --low-bg:#2c2a25;
-    --pa:#f0997b; --high:#85b7eb; --mod:#ef9f27; --low:#b4b2a9; --accent:#5dcaa5; --accent-bg:#0f3a30;}
+    --pa:#f0997b; --high:#85b7eb; --mod:#ef9f27; --low:#b4b2a9; --accent:#5dcaa5; --accent-bg:#0f3a30; --on-accent:#10211b;}
+  input[type=date]{color-scheme:dark}   /* otherwise the calendar icon is black on black */
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -225,7 +247,7 @@ a{color:inherit}
 .inl{font:inherit;color:var(--accent);background:transparent;border:0;border-bottom:2px solid var(--accent);border-radius:0;padding:0 2px;cursor:pointer;appearance:none;-webkit-appearance:none}
 select.inl{padding-right:22px;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%230f6e56' stroke-width='2.5'><path d='M6 9l6 6 6-6'/></svg>");background-repeat:no-repeat;background-position:right 2px center}
 input.inl{font-size:.82em}
-.go{font:inherit;font-family:var(--sans);font-size:15px;font-weight:600;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:9px 16px;cursor:pointer;margin-left:6px;vertical-align:middle}
+.go{font:inherit;font-family:var(--sans);font-size:15px;font-weight:600;background:var(--accent);color:var(--on-accent);border:0;border-radius:8px;padding:9px 16px;cursor:pointer;margin-left:6px;vertical-align:middle}
 .go:hover{opacity:.92}
 .coverage{font-size:13.5px;color:var(--muted);max-width:70ch;border-left:3px solid var(--line);padding:2px 0 2px 12px;margin:18px 0 0}
 .coverage.warn{color:var(--ink);background:var(--mod-bg);border-left-color:var(--mod-dot);padding:10px 14px;border-radius:0 8px 8px 0}
@@ -333,7 +355,7 @@ input.inl{font-size:.82em}
 .modal textarea{width:100%;min-height:120px;padding:10px 12px;border:0.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px;resize:vertical}
 .modal .mrow{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
 .modal button{border:0.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:8px 16px;font-size:14px;cursor:pointer}
-.modal button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.modal button.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
 .modal button:hover{opacity:.9}
 .modal .msg{font-size:13px;margin-top:10px;min-height:18px}
 .modal .msg.ok{color:var(--accent)} .modal .msg.err{color:var(--pa)}
@@ -342,10 +364,10 @@ input.inl{font-size:.82em}
 /* ---- Phase 2: accounts + saved articles ---- */
 .authbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
 .authwho{font-size:12px;color:var(--muted);max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.clearbtn{font:inherit;font-size:13px;background:none;border:0;color:var(--accent);text-decoration:underline;text-underline-offset:3px;padding:7px 6px;cursor:pointer}
 .savebtn{flex:none;margin-top:1px;border:0.5px solid var(--line);background:var(--surface);color:var(--muted);border-radius:7px;padding:4px 10px;font-size:12px;cursor:pointer;white-space:nowrap}
-.savebtn:hover:not(:disabled){background:var(--soft);color:var(--ink)}
+.savebtn:hover{background:var(--soft);color:var(--ink)}
 .savebtn.on{background:var(--accent-bg);color:var(--accent);border-color:var(--accent)}
-.savebtn:disabled{opacity:.4;cursor:not-allowed}
 .modal input[type=email],.modal input[type=password],.modal input.codein{width:100%;padding:9px 12px;margin-bottom:8px;border:0.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px}
 .modal input.codein{letter-spacing:6px;text-align:center;font-variant-numeric:tabular-nums}
 .modal button.linkbtn{background:none;border:0;padding:0;color:var(--muted);font-size:12px;text-decoration:underline;cursor:pointer}
@@ -357,7 +379,7 @@ input.inl{font-size:.82em}
 .stubrow .ctitle{color:var(--muted);font-style:italic;font-weight:500}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:13px;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90%}
 .toast.show{opacity:.95}
-.toast.err{background:var(--pa);color:#fff}
+.toast.err{background:var(--pa);color:var(--on-accent)}
 /* ---- Google sign-in ---- */
 #auth-google{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;
   padding:11px 16px;border:0.5px solid var(--line);border-radius:8px;background:var(--surface);
@@ -398,7 +420,7 @@ input.inl{font-size:.82em}
   .chead{padding:14px 12px;gap:10px}
   .cbody{padding:0 12px 16px}
   .chip{padding:9px 14px}
-  .savebtn,.citebtn,.minibtn{min-height:40px}
+  .savebtn,.citebtn,.minibtn,.clearbtn{min-height:40px}
   .charts{grid-template-columns:1fr}
   .bar-row .name{width:110px}
 }
@@ -458,7 +480,8 @@ input.inl{font-size:.82em}
       <button type="button" class="chip" data-flag="new" id="chip-new">New in last update</button>
       <button type="button" class="chip" data-flag="guidelines">Guidelines</button>
       <button type="button" class="chip" data-flag="board">Board-relevant</button>
-      <button type="button" class="chip" data-flag="open">Open access</button>
+      <button type="button" class="chip" data-flag="open">Free full text</button>
+      <button type="button" class="clearbtn" id="f-clear" hidden>Clear filters</button>
     </div>
     <div id="groups"></div>
   </section>
@@ -487,7 +510,7 @@ input.inl{font-size:.82em}
 
   <div class="foot">
     Data source: PubMed (NCBI E-utilities). Classified with the PedsEndoBrief classifier v2.5.
-    Generated <span id="gen"></span>. Article links open PubMed; DOI / Full Text open the publisher.
+    Generated <span id="gen"></span>. Article links open PubMed; Free full text opens PubMed Central; Full Text and Publisher page open the journal.
     This is a literature-surveillance aid, not medical advice.
     <div><button type="button" class="reportbtn" id="open-report">Report a bug or leave a comment</button></div>
   </div>
@@ -743,6 +766,10 @@ function generalDmGuideline(a){
   return a.topic==='Diabetes'&&a.diabetes_subtype==='General'&&a.study_type==='Guideline/Consensus'
     &&/diabet|insulin|glucose|ketone|glyc(a)?emic/i.test(a.title+' '+a.journal)&&!/neonat/i.test(a.title);
 }
+// A PubMed Central copy is free to read even when the journal is not, unless the
+// publisher is holding it back (pmc_hold: a release date, or "unknown").
+const TODAY=new Date().toISOString().slice(0,10);
+function freePmc(a){return !!a.pmc_url&&(!a.pmc_hold||a.pmc_hold<=TODAY);}
 function matches(a){
   if(state.topic&&a.topic!==state.topic)return false;
   if(state.topic==='Diabetes'&&state.dm!=='All'){
@@ -753,7 +780,7 @@ function matches(a){
   if(state.age!=='All'&&!(a.age_range||[]).includes(state.age))return false;
   if(state.since&&(a.pub_date||'')<state.since)return false;
   if(state.flags.has('board')&&a.board_relevant!==1)return false;
-  if(state.flags.has('open')&&a.access!=='Open')return false;
+  if(state.flags.has('open')&&a.access!=='Open'&&!freePmc(a))return false;
   if(state.flags.has('new')&&!a.is_new)return false;
   if(state.flags.has('guidelines')&&a.study_type!=='Guideline/Consensus')return false;
   if(state.flags.has('mine')&&!savedPmids.has(a.pmid))return false;
@@ -850,7 +877,8 @@ function cardHTML(a,opt){
     ? `<div class="abswrap"><button class="absbtn" data-abs="${a.pmid}">${absOpen?'Hide abstract':'Show abstract'}</button>
          <div class="absbody" style="display:${absOpen?'block':'none'}">${absOpen?absText(a):''}</div></div>`
     : `<div class="abswrap"><div class="abshead">ABSTRACT</div><div class="abstext none">Abstract not available in PubMed for this record.</div></div>`;
-  const doi=a.doi_url?`<a href="${esc(a.doi_url)}" target="_blank" rel="noopener">Full Text &#8599;</a>`:'';
+  const doi=a.doi_url?`<a href="${esc(a.doi_url)}" target="_blank" rel="noopener">${freePmc(a)?'Publisher page':'Full Text'} &#8599;</a>`:'';
+  const pmc=freePmc(a)?`<a href="${esc(a.pmc_url)}" target="_blank" rel="noopener">Free full text (PMC) &#8599;</a>`:'';
   const pm=a.url?`<a href="${esc(a.url)}" target="_blank" rel="noopener">PubMed &#8599;</a>`:'';
   const isNew=isNewToMe(a)?`<span title="New since your last visit" style="color:var(--accent)">&#10022; </span>`:'';
   const t=TIER_BY_KEY[a.impact];
@@ -894,7 +922,7 @@ function cardHTML(a,opt){
       <div class="tags">${soc}${tags}</div>
       ${noteBox}
       ${ab}
-      <div class="links">${pm}${doi}<span class="pmid">PMID: ${esc(a.pmid)}</span>
+      <div class="links">${pm}${pmc}${doi}<span class="pmid">PMID: ${esc(a.pmid)}</span>
         <button type="button" class="citebtn" data-cite="${esc(a.pmid)}">Copy citation</button></div>
     </div>
   </div>`;
@@ -930,7 +958,7 @@ function renderQueue(){
      ${(viewNow==='search')?'':coverageHTML(state.since,state.topic)}`;
   const root=document.getElementById('groups');
   if(!shown.length){
-    const filtered=state.flags.size||state.age!=='All';
+    const filtered=anyFilter();
     root.innerHTML='<div class="empty">'+(state.flags.size===1&&state.flags.has('new')&&viewNow==='queue'&&state.age==='All'&&state.dm==='All'&&state.sub==='All'&&!state.since
         ?`Nothing new here in the ${UPD} update. Turn off "New in last update" to see everything.`
       :viewNow!=='search'?'No articles match. Clear a filter or choose an earlier start date.'
@@ -987,7 +1015,7 @@ function renderGuidelines(){
       <div class="gbody">${g[1].map(a=>cardHTML(a)).join('')}</div>
     </div>`).join('');
   syncSaveButtons();
-  document.getElementById('gl-region').addEventListener('change',e=>{glRegion=e.target.value;renderGuidelines();});
+  document.getElementById('gl-region').addEventListener('change',e=>setParam('region',e.target.value==='All'?'':e.target.value));
 }
 document.getElementById('qhead').addEventListener('click',e=>{
   const j=e.target.closest('[data-jump]');
@@ -1067,6 +1095,7 @@ function cardKey(e){
 //   #/t/<Topic>?since=ISO   topic queue (?new=1: only the last update)
 //         #/all?since=ISO   every topic
 //   #/search?q=text         search all         #/saved   #/analytics
+//   Lists also take age, type, sub, guidelines, board, open; #/guidelines takes region.
 // ---------------------------------------------------------------------------
 function parseHash(){
   const h=location.hash.replace(/^#\/?/,'');
@@ -1076,12 +1105,33 @@ function parseHash(){
   let arg='';try{arg=decodeURIComponent(seg.slice(1).join('/'));}catch(e){arg=seg.slice(1).join('/');}
   return {name:seg[0]||'home',arg,p:new URLSearchParams(qs)};
 }
+// Filters live in the address (?age=Child&board=1), so Back, refresh and shared links
+// keep them. The two personal ones (Saved only, New since your last visit) mean nothing
+// to anyone else, so they go in this history entry instead of the link.
+const URL_FLAGS=['new','guidelines','board','open'], MY_FLAGS=['since','mine'];
+function setFilter(k,v){for(const t in shownN)delete shownN[t];setParam(k,v);}
+function setMyFlag(f,on){
+  for(const t in shownN)delete shownN[t];
+  history.replaceState(Object.assign({},history.state,{[f]:on}),'');route(true);
+}
+function readFilters(r){
+  state.flags.clear();
+  URL_FLAGS.forEach(f=>{if(r.p.get(f))state.flags.add(f);});
+  MY_FLAGS.forEach(f=>{if(USER&&history.state&&history.state[f])state.flags.add(f);});
+  // Ignore values that are not real choices, e.g. from a mistyped or old link.
+  const pick=(k,id)=>{const v=r.p.get(k);return v&&[...document.getElementById(id).options].some(o=>o.value===v)?v:'All';};
+  state.age=pick('age','f-age');
+  state.dm=state.topic==='Diabetes'?pick('type','f-dm'):'All';
+  const sub=r.p.get('sub');
+  state.sub=sub&&state.topic&&state.topic!=='Diabetes'&&ART.some(a=>a.topic===state.topic&&(a.subtopic||'General')===sub)?sub:'All';
+}
+function anyFilter(){return !!(state.flags.size||state.since||state.age!=='All'||state.dm!=='All'||state.sub!=='All');}
 function setParam(k,v){
   const r=parseHash();
   if(v)r.p.set(k,v);else r.p.delete(k);
   const qs=r.p.toString();
   const base=location.hash.replace(/\?.*$/,'')||'#/';
-  history.replaceState(null,'',base+(qs?'?'+qs:''));
+  history.replaceState(history.state,'',base+(qs?'?'+qs:''));
   route(true);
 }
 let lastKey=null;
@@ -1113,6 +1163,7 @@ function syncTools(){
       +(other?`<option value="General">Other (${other})</option>`:'');
     subSel.value=state.sub;
   }
+  document.getElementById('f-clear').hidden=!anyFilter();
   document.querySelectorAll('#qtools .chip').forEach(c=>c.classList.toggle('on',state.flags.has(c.dataset.flag)));
 }
 function route(keepScroll){
@@ -1125,17 +1176,18 @@ function route(keepScroll){
   else if(r.name==='guidelines'){v='guidelines';}
   else if(r.name==='saved'){v='saved';}
   else if(r.name==='analytics'){v='analytics';}
-  state.since=(v==='queue')?(r.p.get('since')||''):'';
+  const listView=(v==='queue'||v==='search');
+  const since=r.p.get('since')||'';
+  state.since=(listView&&/^\d{4}-\d{2}-\d{2}$/.test(since))?since:'';
   const key=v+'|'+(state.topic||'')+'|'+state.q;
-  if(key!==lastKey){      // a new list starts with clean filters
-    state.flags.clear();state.dm='All';state.age='All';state.sub='All';
+  if(key!==lastKey){      // a new list starts at the top of each group
     for(const k in shownN)delete shownN[k];
     collapsed=defaultCollapsed();
     if(v==='search')for(const k in collapsed)collapsed[k]=false;
     lastKey=key;
   }
-  // "New in last update" lives in the address, so the home button can link to it.
-  if(v==='queue'||v==='search'){if(r.p.get('new'))state.flags.add('new');else state.flags.delete('new');}
+  if(listView)readFilters(r);
+  if(v==='guidelines')glRegion=r.p.get('region')||'All';
   setView(v);
   const qbox=document.getElementById('q');
   if(v==='search'){if(document.activeElement!==qbox)qbox.value=state.q;}
@@ -1169,16 +1221,20 @@ document.getElementById('q').addEventListener('input',e=>{
 // queue toolbar
 document.querySelectorAll('#qtools .chip[data-flag]').forEach(c=>c.addEventListener('click',()=>{
   const f=c.dataset.flag;
-  if(f==='new'){for(const k in shownN)delete shownN[k];setParam('new',state.flags.has('new')?'':'1');return;}
-  if(state.flags.has(f))state.flags.delete(f);else state.flags.add(f);
-  c.classList.toggle('on',state.flags.has(f));
-  for(const k in shownN)delete shownN[k];
-  render();
+  const on=!state.flags.has(f);
+  if(MY_FLAGS.includes(f))setMyFlag(f,on);else setFilter(f,on?'1':'');
 }));
-document.getElementById('f-since').addEventListener('change',e=>setParam('since',e.target.value));
-document.getElementById('f-age').addEventListener('change',e=>{state.age=e.target.value;for(const k in shownN)delete shownN[k];render();});
-document.getElementById('f-sub').addEventListener('change',e=>{state.sub=e.target.value;for(const k in shownN)delete shownN[k];render();});
-document.getElementById('f-dm').addEventListener('change',e=>{state.dm=e.target.value;for(const k in shownN)delete shownN[k];render();});
+document.getElementById('f-since').addEventListener('change',e=>setFilter('since',e.target.value));
+document.getElementById('f-age').addEventListener('change',e=>setFilter('age',e.target.value==='All'?'':e.target.value));
+document.getElementById('f-sub').addEventListener('change',e=>setFilter('sub',e.target.value==='All'?'':e.target.value));
+document.getElementById('f-dm').addEventListener('change',e=>setFilter('type',e.target.value==='All'?'':e.target.value));
+document.getElementById('f-clear').addEventListener('click',()=>{
+  const q=viewNow==='search'?'?q='+encodeURIComponent(state.q):'';
+  for(const t in shownN)delete shownN[t];
+  history.replaceState(null,'',location.hash.replace(/\?.*$/,'')+q);
+  route(true);
+  document.getElementById('f-since').focus({preventScroll:true});   // the button just disappeared
+});
 
 // ---- Analytics charts ----
 function countBy(arr,key){const o={};arr.forEach(a=>{const v=a[key]||'—';o[v]=(o[v]||0)+1});return o;}
@@ -1340,7 +1396,6 @@ function syncSaveButtons(){
     const p=b.dataset.save;
     const on=savedPmids.has(p);
     b.classList.toggle('on',on);
-    b.disabled=!USER;
     b.innerHTML=on?'&#9733; Saved':'&#9734; Save';
     b.title=USER?(on?'Remove from My Saved Articles':'Save to My Saved Articles')
                 :'Sign in to save articles';
@@ -1352,7 +1407,7 @@ function delLocal(p){savedPmids.delete(p);savedOrder=savedOrder.filter(x=>x!==p)
 
 async function toggleSave(pmid){
   if(!AUTH_ON)return;
-  if(!USER){openAuth();return;}
+  if(!USER){openAuth('Sign in or create a free account to save articles.');return;}
   const wasSaved=savedPmids.has(pmid);
   // Update the UI first, then write. If the write fails we put it back.
   if(wasSaved)delLocal(pmid); else addLocal(pmid);
@@ -1478,8 +1533,8 @@ function renderSaved(){
 // ---- auth UI ----
 const amodal=document.getElementById('auth-modal');
 const astatus=document.getElementById('auth-status');
-function openAuth(){
-  astatus.textContent='';astatus.className='msg';
+function openAuth(why){
+  astatus.textContent=why||'';astatus.className='msg';
   authView('main');
   amodal.classList.add('show');
   document.getElementById('auth-email').focus();
@@ -1705,7 +1760,8 @@ if(AUTH_ON){
       authReady=true;
       // Order matters: prefs first so the "new since your last visit" marker is
       // known before the Feed renders, then the saved list (which re-renders).
-      loadPrefs().then(loadSaved).catch(()=>loadSaved());
+      loadPrefs().then(loadSaved).catch(()=>loadSaved())
+        .then(()=>{if(history.state&&MY_FLAGS.some(f=>history.state[f]))route(true);});
     }
   };
   // fires immediately with the stored session, then on every sign-in/out/refresh
