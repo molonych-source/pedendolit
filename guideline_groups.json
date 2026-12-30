@@ -1,5 +1,5 @@
 {
- "_note": "Hand-reviewed groupings for the Guidelines page; read by stamp_guidelines() in build_dashboard.py. fold: older or duplicate PMID -> [PMID shown instead, earlier|copy]. A guideline not listed here simply shows on its own row. First matching section wins; section_pmids and issuer_pmids override the patterns.",
+ "_note": "Hand-reviewed groupings for the Guidelines page; read by stamp_guidelines() in build_dashboard.py. fold: older or duplicate PMID -> [PMID shown instead, earlier|copy]. A guideline not listed here simply shows on its own row. First matching section wins; section_pmids and issuer_pmids override the patterns. topic_pmids: shown under this topic on the Guidelines page only; the article's stored topic is not changed.",
  "sections": {
   "Diabetes": [
    [
@@ -54,7 +54,174 @@
     "Overall care",
     "standards of|children and adolescents:|type 1 diabetes|diabetes mellitus|limited resource|ambulatory|diabetes in limi|definition, epidemiology"
    ]
+  ],
+  "Growth": [
+   [
+    "Achondroplasia",
+    "achondroplasia|vosoritide|skeletal dysplasia"
+   ],
+   [
+    "Turner syndrome",
+    "turner"
+   ],
+   [
+    "Other syndromes and small for gestational age",
+    "noonan|prader|silver.russell|small for gestational"
+   ],
+   [
+    "Growth hormone and other height treatments",
+    "growth hormone|\\bGH\\b|IGF|aromatase"
+   ],
+   [
+    "Short or tall stature: referral and work-up",
+    "stature|growth failure|short or tall|growth"
+   ]
+  ],
+  "Bone/Mineral": [
+   [
+    "Hypophosphatemia, hypophosphatasia and rare bone disease",
+    "hypophosphat|ENPP1|osteomalacia"
+   ],
+   [
+    "Vitamin D and rickets",
+    "rickets|vitamin D"
+   ],
+   [
+    "Calcium and parathyroid",
+    "parathyroid|calcium"
+   ],
+   [
+    "Bone health in prematurity",
+    "prematurity|preterm"
+   ],
+   [
+    "Bone health, fragility and osteoporosis",
+    "bone|osteoporosis|bisphosphonate|athlete"
+   ]
+  ],
+  "Obesity/Metabolic": [
+   [
+    "Fatty liver disease",
+    "liver"
+   ],
+   [
+    "Medicines and surgery",
+    "semaglutide|GLP-1|bariatric|surgery"
+   ],
+   [
+    "Blood pressure and cardiometabolic risk",
+    "blood pressure|cardiometabolic|metabolic syndrome"
+   ],
+   [
+    "Clinics, communication and transition",
+    "communication|transition|clinics|eating disorder|outcome"
+   ],
+   [
+    "Obesity: overall guidelines",
+    "obesity"
+   ]
+  ],
+  "Adrenal": [
+   [
+    "Congenital adrenal hyperplasia",
+    "congenital adrenal hyperplasia"
+   ],
+   [
+    "Adrenal insufficiency and steroid cover",
+    "insufficien|adrenoleukodystrophy|peri-?operative"
+   ],
+   [
+    "Pheochromocytoma and paraganglioma",
+    "ph(?:a)?eochromocytoma|paraganglioma|SDH"
+   ],
+   [
+    "Cushing's syndrome and adrenocortical tumors",
+    "cushing|tumou?r|carcinoma|mitotane"
+   ],
+   [
+    "Aldosteronism",
+    "aldosteron"
+   ]
+  ],
+  "Puberty": [
+   [
+    "Precocious puberty",
+    "precocious|puberty blockade|gonadotropin-releasing"
+   ],
+   [
+    "Hypogonadism and testicular disorders",
+    "andrological|pubertal induction|hypogonad|klinefelter|cryptorchid|delayed puberty"
+   ]
+  ],
+  "Thyroid": [
+   [
+    "Congenital hypothyroidism",
+    "congenital hypothyroid|newborn"
+   ],
+   [
+    "Graves' disease and hyperthyroidism",
+    "graves|hyperthyroid"
+   ],
+   [
+    "Nodules and thyroid cancer",
+    "nodule|carcinoma|cancer|iodide"
+   ]
+  ],
+  "Pituitary": [
+   [
+    "Pituitary tumors and craniopharyngioma",
+    "tumou?r|adenoma|craniopharyngioma|incidentaloma|prolactin"
+   ],
+   [
+    "Diabetes insipidus (vasopressin disorders)",
+    "diabetes insipidus|vasopressin"
+   ],
+   [
+    "Hypopituitarism",
+    "hypopituitarism"
+   ]
   ]
+ },
+ "section_pmids": {
+  "39527371": "Monogenic, CFRD and other types",
+  "42246488": "Insulin, pumps and other treatments",
+  "31514194": "Short or tall stature: referral and work-up",
+  "41585787": "Clinics, communication and transition"
+ },
+ "topic_pmids": {
+  "42778655": "Growth",
+  "42823987": "Growth",
+  "31302655": "Growth",
+  "40335774": "Growth",
+  "38828942": "Bone/Mineral",
+  "39506343": "Bone/Mineral",
+  "32653624": "Bone/Mineral",
+  "37382585": "Bone/Mineral",
+  "39556468": "Bone/Mineral",
+  "30097365": "Bone/Mineral",
+  "32921532": "Bone/Mineral",
+  "40623385": "Bone/Mineral",
+  "37752373": "Bone/Mineral",
+  "38193204": "Obesity/Metabolic",
+  "40946023": "Obesity/Metabolic",
+  "39380079": "Obesity/Metabolic",
+  "41362170": "Diabetes",
+  "36537535": "Diabetes",
+  "39681103": "Diabetes",
+  "34021277": "Adrenal",
+  "39147856": "Adrenal",
+  "38097671": "Adrenal",
+  "41762432": "Puberty",
+  "32959490": "Puberty",
+  "39270074": "Puberty",
+  "31319416": "Puberty",
+  "30180972": "Thyroid",
+  "31568365": "PCOS",
+  "41233124": "DSD",
+  "42779363": "Genetics",
+  "40103414": "Cancer Late Effects",
+  "40106739": "Cancer Late Effects",
+  "40300586": "Cancer Late Effects"
  },
  "issuers": [
   [
@@ -150,11 +317,6 @@
    "ESE",
    "Endocrine Society"
   ]
- },
- "section_pmids": {
-  "39527371": "Monogenic, CFRD and other types",
-  "38193204": "Other",
-  "42246488": "Insulin, pumps and other treatments"
  },
  "fold": {
   "41358890": [

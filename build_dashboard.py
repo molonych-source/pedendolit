@@ -125,7 +125,8 @@ def mark_pmc_holds(articles, last_run):
 def stamp_guidelines(articles):
     """Stamp what the Guidelines page needs onto each guideline, from guideline_groups.json:
     gl_by (issuing societies), gl_year (edition), gl_title (title without the ISPAD series
-    name), gl_sec (section within Diabetes) and gl_of/gl_kind (folded under a newer edition,
+    name), gl_topic (topic to show it under on
+    this page, when that differs from its stored topic), gl_sec (section within the topic) and gl_of/gl_kind (folded under a newer edition,
     or a second printing of the same statement)."""
     try:
         with open(os.path.join(HERE, "guideline_groups.json"), encoding="utf-8") as f:
@@ -147,7 +148,10 @@ def stamp_guidelines(articles):
         rest = title[m.end():].strip() if m else ""
         if rest:
             a["gl_title"] = rest[0].upper() + rest[1:]
-        rules = cfg["sections"].get(a.get("topic"))
+        topic = cfg.get("topic_pmids", {}).get(pmid) or a.get("topic")
+        if topic != a.get("topic"):
+            a["gl_topic"] = topic
+        rules = cfg["sections"].get(topic)
         if rules:
             a["gl_sec"] = cfg["section_pmids"].get(pmid) or next(
                 (n for n, pat in rules if re.search(pat, title, re.I)), "Other")
@@ -1070,7 +1074,7 @@ function renderQueue(){
 // ---------------------------------------------------------------------------
 // Guidelines. One row per guideline: the newest edition on the site, with earlier
 // editions and second printings folded beneath it (guideline_groups.json; nothing is
-// removed). Topics start closed. Diabetes has a second level, by clinical question.
+// removed). Topics start closed. The larger topics have a second level, by clinical question.
 // No impact tiers: the classifier rates every guideline Practice-Altering, so the tier
 // would say nothing.
 // ---------------------------------------------------------------------------
@@ -1175,7 +1179,7 @@ function renderGuidelines(){
   });
   const folded=shown.reduce((s,f)=>s+f.kids.length,0);
   const rows=shown.reduce((s,f)=>s+(f.only?f.only.length:1),0);
-  const groups=TOPICS.map(t=>[t,shown.filter(f=>f.root.topic===t)]).filter(g=>g[1].length);
+  const groups=TOPICS.map(t=>[t,shown.filter(f=>(f.root.gl_topic||f.root.topic)===t)]).filter(g=>g[1].length);
   const filtered=!!(gl.q||gl.by||gl.region);
   document.getElementById('gl-clear').hidden=!filtered;
   document.getElementById('gl-sub').textContent=`${plural(rows,'guideline')} and consensus statement${rows===1?'':'s'}`
