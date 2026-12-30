@@ -1,6 +1,171 @@
 {
 "comment": "AI labels per PMID (see ai_labels/PROMPT.md). Side file: not applied to the site until a reviewed step does so.",
 "labels": {
+"21357346": {
+"confidence": "medium",
+"endocrine_subject": "yes",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": null,
+"pediatric": "yes",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Guideline/Consensus",
+"subtopic": "General",
+"takeaway": "Early identification of at-risk infants and prophylactic measures to prevent neonatal hypoglycemia are recommended, although no specific glucose concentration reliably separates normal from abnormal or predicts neurologic damage.",
+"topic": "Hyperinsulinism"
+},
+"22084329": {
+"confidence": "low",
+"endocrine_subject": "partly",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": null,
+"pediatric": "yes",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Guideline/Consensus",
+"subtopic": "General",
+"takeaway": null,
+"topic": "Lipids"
+},
+"24569125": {
+"confidence": "high",
+"endocrine_subject": "yes",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": null,
+"pediatric": "no",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Guideline/Consensus",
+"subtopic": "Water balance",
+"takeaway": "Three European societies jointly developed a clinical practice guideline on diagnosis and treatment of hyponatraemia, focused on patient-important outcomes and everyday clinical use.",
+"topic": "Pituitary"
+},
+"24631254": {
+"confidence": "high",
+"endocrine_subject": "yes",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": null,
+"pediatric": "yes",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Guideline/Consensus",
+"subtopic": "Skeletal Fragility",
+"takeaway": "The ISCD task force suggests modifying the pediatric osteoporosis definition regarding vertebral fracture and significant fracture history, and considering degree of trauma when predicting fracture risk.",
+"topic": "Bone/Mineral"
+},
+"24690232": {
+"confidence": "high",
+"endocrine_subject": "yes",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": null,
+"pediatric": "yes",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Guideline/Consensus",
+"subtopic": "Skeletal Fragility",
+"takeaway": "Pediatric DXA should preferentially scan total body less head and posterior-anterior spine, use size adjustment for short stature, and report Z-scores of -2.0 or below as low bone mass or density.",
+"topic": "Bone/Mineral"
+},
+"24893135": {
+"confidence": "high",
+"endocrine_subject": "yes",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": null,
+"pediatric": "no",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Guideline/Consensus",
+"subtopic": "Adrenal tumors & Cushing",
+"takeaway": "For pheochromocytoma and paraganglioma, initial testing should measure plasma free or urinary fractionated metanephrines; genetic testing should be considered in all patients, with preoperative blockade for functional tumors.",
+"topic": "Adrenal"
+},
+"24945456": {
+"confidence": "medium",
+"endocrine_subject": "yes",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": null,
+"pediatric": "yes",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Guideline/Consensus",
+"subtopic": "Delayed puberty & hypogonadism",
+"takeaway": "Young patients with primary ovarian insufficiency need sensitive counseling, at least annual evaluation, and hormonal therapy that supports bone, cardiovascular, and sexual health beyond symptom relief.",
+"topic": "Puberty"
+},
+"25810047": {
+"confidence": "high",
+"endocrine_subject": "yes",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": null,
+"pediatric": "no",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Guideline/Consensus",
+"subtopic": "Nodules & cancer",
+"takeaway": "The American Thyroid Association task force issued 67 evidence-based recommendations for diagnosing and treating sporadic and hereditary medullary thyroid carcinoma.",
+"topic": "Thyroid"
+},
+"25900731": {
+"confidence": "high",
+"endocrine_subject": "yes",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": null,
+"pediatric": "yes",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Guideline/Consensus",
+"subtopic": "Nodules & cancer",
+"takeaway": "These inaugural pediatric guidelines give recommendations for evaluating thyroid nodules and for staging, surgery, radioactive iodine, thyrotropin suppression, and follow-up of differentiated thyroid cancer in children and adolescents.",
+"topic": "Thyroid"
+},
+"25957977": {
+"confidence": "high",
+"endocrine_subject": "yes",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": null,
+"pediatric": "yes",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Guideline/Consensus",
+"subtopic": "General",
+"takeaway": null,
+"topic": "Hyperinsulinism"
+},
+"26194704": {
+"confidence": "high",
+"endocrine_subject": "yes",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": null,
+"pediatric": "partly",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Guideline/Consensus",
+"subtopic": "Delayed puberty & hypogonadism",
+"takeaway": "Timely diagnosis and treatment of congenital hypogonadotropic hypogonadism benefits sexual, bone, and metabolic health; fertility can usually be induced, and about 10-20% of patients recover reproductive function spontaneously.",
+"topic": "Puberty"
+},
 "26352083": {
 "confidence": "high",
 "endocrine_subject": "yes",
@@ -14,6 +179,81 @@
 "study_type": "Case Series",
 "subtopic": "Hypopituitarism",
 "takeaway": "Four brothers sharing an Xq27.1 duplication containing SOX3 showed widely varying pituitary hormone deficiency, from multiple deficiencies to none, with or without facial dysmorphism.",
+"topic": "Pituitary"
+},
+"26745253": {
+"confidence": "high",
+"endocrine_subject": "yes",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": null,
+"pediatric": "yes",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Guideline/Consensus",
+"subtopic": "Vitamin D/Rickets",
+"takeaway": "Nutritional rickets is preventable, and international prevention programs including vitamin D and calcium supplementation and food fortification are urgently required.",
+"topic": "Bone/Mineral"
+},
+"26760044": {
+"confidence": "high",
+"endocrine_subject": "yes",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": null,
+"pediatric": "partly",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Guideline/Consensus",
+"subtopic": "Adrenal insufficiency",
+"takeaway": "A short corticotropin test is recommended to diagnose primary adrenal insufficiency, with fludrocortisone and glucocorticoid replacement (hydrocortisone about 8 mg/m2/day in children) plus stress-dosing education.",
+"topic": "Adrenal"
+},
+"27458300": {
+"confidence": "high",
+"endocrine_subject": "yes",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": null,
+"pediatric": "yes",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Guideline/Consensus",
+"subtopic": "General",
+"takeaway": "An international panel harmonized premature ovarian insufficiency surveillance recommendations for female survivors of childhood, adolescent, and young adult cancer treated with alkylating agents or radiation potentially exposing the ovaries.",
+"topic": "Cancer Late Effects"
+},
+"27521067": {
+"confidence": "high",
+"endocrine_subject": "yes",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": null,
+"pediatric": "partly",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Guideline/Consensus",
+"subtopic": "Hyperthyroidism & Graves",
+"takeaway": "The American Thyroid Association issued 124 evidence-based recommendations for evaluating and managing thyrotoxicosis, including Graves disease in children, adolescents, and pregnant patients.",
+"topic": "Thyroid"
+},
+"27736313": {
+"confidence": "high",
+"endocrine_subject": "yes",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": null,
+"pediatric": "no",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Guideline/Consensus",
+"subtopic": "Hypopituitarism",
+"takeaway": "This guideline addresses biochemical assessment and hormone replacement in adults with hypopituitarism, including avoiding over- or under-replacement and management during pregnancy and surgery.",
 "topic": "Pituitary"
 },
 "27760014": {
@@ -31,6 +271,36 @@
 "takeaway": "Most Israeli youth with type 1 diabetes had vitamin D insufficiency or deficiency; levels were lowest in winter and were associated with BMI and clothing habits.",
 "topic": "Diabetes"
 },
+"27884013": {
+"confidence": "high",
+"endocrine_subject": "yes",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": null,
+"pediatric": "yes",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Guideline/Consensus",
+"subtopic": "GH deficiency & therapy",
+"takeaway": "The Pediatric Endocrine Society updated growth hormone guidelines and added IGF-I therapy recommendations for children with GH deficiency, idiopathic short stature, or primary IGF-I deficiency.",
+"topic": "Growth"
+},
+"28214419": {
+"confidence": "high",
+"endocrine_subject": "yes",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": null,
+"pediatric": "yes",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Guideline/Consensus",
+"subtopic": "General",
+"takeaway": "An international panel issued harmonized gonadotoxicity surveillance recommendations for male childhood, adolescent, and young adult cancer survivors, while noting a paucity of high-quality evidence.",
+"topic": "Cancer Late Effects"
+},
 "28216084": {
 "confidence": "high",
 "endocrine_subject": "yes",
@@ -45,6 +315,81 @@
 "subtopic": "Vitamin D/Rickets",
 "takeaway": "Vitamin D supplementation doses are recommended to vary by age, body weight, disease status and ethnicity, ranging from 400 to 2000 IU per day.",
 "topic": "Bone/Mineral"
+},
+"28359099": {
+"confidence": "high",
+"endocrine_subject": "yes",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": null,
+"pediatric": "yes",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Guideline/Consensus",
+"subtopic": "General",
+"takeaway": "Pediatric obesity care should prioritize prevention, hierarchical comorbidity screening, and lifestyle change; genetic testing needs specific features, medications belong in trials, and surgery is for severely affected mature teenagers.",
+"topic": "Obesity/Metabolic"
+},
+"28368518": {
+"confidence": "medium",
+"endocrine_subject": "yes",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": null,
+"pediatric": "partly",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Guideline/Consensus",
+"subtopic": "General",
+"takeaway": "Functional hypothalamic amenorrhea is a diagnosis of exclusion that requires assessment of systemic and endocrine causes and multidisciplinary medical, dietary, and mental health treatment.",
+"topic": "Puberty"
+},
+"28827377": {
+"confidence": "low",
+"endocrine_subject": "no",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": null,
+"pediatric": "yes",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Guideline/Consensus",
+"subtopic": "General",
+"takeaway": "Updated pediatric hypertension guidelines introduce new normative blood pressure tables, simplified screening and classification, preventive-visit-only screening, and an expanded role for ambulatory monitoring.",
+"topic": "General Endocrinology"
+},
+"28945902": {
+"confidence": "high",
+"endocrine_subject": "yes",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": null,
+"pediatric": "partly",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Guideline/Consensus",
+"subtopic": "General",
+"takeaway": "The guideline recommends pubertal suppression from Tanner stage 2 for adolescents with gender dysphoria, against hormones in prepubertal children, and multidisciplinary confirmation before gender-affirming hormones.",
+"topic": "Gender Medicine"
+},
+"29377879": {
+"confidence": "medium",
+"endocrine_subject": "yes",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": null,
+"pediatric": "yes",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Guideline/Consensus",
+"subtopic": "General",
+"takeaway": "An international group agreed on 72 recommendations for Beckwith-Wiedemann spectrum, covering molecular investigation, care from prenatal life to adulthood, and tumour surveillance targeted by molecular subgroup.",
+"topic": "Growth"
 },
 "29389666": {
 "confidence": "medium",
@@ -75,6 +420,36 @@
 "subtopic": "Skeletal Fragility",
 "takeaway": "Australasian consensus guideline grading evidence for bisphosphonate use in children, covering osteogenesis imperfecta, secondary osteoporosis and non-fragility bone conditions.",
 "topic": "Bone/Mineral"
+},
+"29522147": {
+"confidence": "medium",
+"endocrine_subject": "yes",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": null,
+"pediatric": "no",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Guideline/Consensus",
+"subtopic": "General",
+"takeaway": "Androgen testing is suggested for all women with an abnormal hirsutism score, with oral contraceptives as initial drug therapy for most and an antiandrogen added after 6 months if needed.",
+"topic": "PCOS"
+},
+"29769693": {
+"confidence": "high",
+"endocrine_subject": "yes",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": null,
+"pediatric": "partly",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Guideline/Consensus",
+"subtopic": "General",
+"takeaway": "A European multidisciplinary group summarizes recommendations for lifelong care and data collection for people with differences of sex development, including those losing follow-up as adolescents and adults.",
+"topic": "DSD"
 },
 "29869358": {
 "confidence": "high",
@@ -120,6 +495,21 @@
 "subtopic": "General",
 "takeaway": null,
 "topic": "Diabetes"
+},
+"29959430": {
+"confidence": "high",
+"endocrine_subject": "yes",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": null,
+"pediatric": "partly",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Guideline/Consensus",
+"subtopic": "PTH/Calcium",
+"takeaway": "Diagnosis of pseudohypoparathyroidism should rest on PTH resistance, ectopic ossifications, brachydactyly, and early-onset obesity, be confirmed genetically, and be followed by screening for associated endocrine and skeletal problems.",
+"topic": "Bone/Mineral"
 },
 "29982476": {
 "confidence": "high",
@@ -285,6 +675,21 @@
 "subtopic": "General",
 "takeaway": null,
 "topic": "Diabetes"
+},
+"30077361": {
+"confidence": "high",
+"endocrine_subject": "yes",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": null,
+"pediatric": "yes",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Guideline/Consensus",
+"subtopic": "General",
+"takeaway": "Metabolic and bariatric surgery should be considered for adolescents with class II obesity plus a comorbidity or class III obesity, and should not be withheld for immature bone growth or low Tanner stage.",
+"topic": "Obesity/Metabolic"
 },
 "30079506": {
 "confidence": "high",
@@ -481,6 +886,21 @@
 "takeaway": "Polish recommendations for adult care of Prader-Willi syndrome cover obesity prevention, hormone disorders, mental health, nutrition and physiotherapy, continuing treatment started in pediatric care.",
 "topic": "Growth"
 },
+"30224363": {
+"confidence": "high",
+"endocrine_subject": "partly",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": null,
+"pediatric": "yes",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Guideline/Consensus",
+"subtopic": "General",
+"takeaway": "This policy statement suggests ways pediatric providers can support the health and positive development of transgender and gender-diverse youth while eliminating discrimination and stigma.",
+"topic": "Gender Medicine"
+},
 "30225972": {
 "confidence": "high",
 "endocrine_subject": "yes",
@@ -510,6 +930,51 @@
 "subtopic": "General",
 "takeaway": null,
 "topic": "Diabetes"
+},
+"30272171": {
+"confidence": "high",
+"endocrine_subject": "yes",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": null,
+"pediatric": "partly",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Guideline/Consensus",
+"subtopic": "CAH",
+"takeaway": "The Endocrine Society updated its best practice guidance for congenital adrenal hyperplasia due to 21-hydroxylase deficiency, adding considerations of patient safety, quality of life, cost, and utilization.",
+"topic": "Adrenal"
+},
+"30275247": {
+"confidence": "high",
+"endocrine_subject": "yes",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": null,
+"pediatric": "yes",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Review",
+"subtopic": "Skeletal Fragility",
+"takeaway": "In Duchenne muscular dystrophy, timely bone health surveillance including periodic spine radiographs, with bone-targeted therapy when needed, can mitigate pain, fracture complications, and permanent loss of ambulation.",
+"topic": "Bone/Mineral"
+},
+"30275248": {
+"confidence": "medium",
+"endocrine_subject": "yes",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": null,
+"pediatric": "yes",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Review",
+"subtopic": "General",
+"takeaway": "Patients with Duchenne muscular dystrophy need obesity prevention, monitoring of growth and puberty, and prompt recognition of adrenal insufficiency related to prolonged glucocorticoid therapy.",
+"topic": "General Endocrinology"
 },
 "30276975": {
 "confidence": "high",
@@ -553,6 +1018,36 @@
 "prompt_version": "v2.1",
 "study_type": "Guideline/Consensus",
 "subtopic": "General",
+"takeaway": null,
+"topic": "Diabetes"
+},
+"30374425": {
+"confidence": "high",
+"endocrine_subject": "yes",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": null,
+"pediatric": "partly",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Guideline/Consensus",
+"subtopic": "Hypopituitarism",
+"takeaway": "Experts issued 34 recommendations for central hypothyroidism, advising treatment of overt disease at all ages, while milder forms may not need treatment in people over 75 years.",
+"topic": "Pituitary"
+},
+"30425094": {
+"confidence": "high",
+"endocrine_subject": "yes",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": null,
+"pediatric": "yes",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Guideline/Consensus",
+"subtopic": "T2D",
 "takeaway": null,
 "topic": "Diabetes"
 },
@@ -705,6 +1200,21 @@
 "subtopic": "Nodules & cancer",
 "takeaway": "In 75 children, ACR TI-RADS gave better inter-rater agreement than Kwak TI-RADS, but both had similar moderate accuracy for thyroid malignancy, so pediatric adjustment is needed.",
 "topic": "Thyroid"
+},
+"31177185": {
+"confidence": "high",
+"endocrine_subject": "yes",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": null,
+"pediatric": "partly",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Guideline/Consensus",
+"subtopic": "Technology",
+"takeaway": "An international panel provides consensus recommendations on glycemic targets and on using and reporting continuous glucose monitoring data across diabetes populations.",
+"topic": "Diabetes"
 },
 "31195397": {
 "confidence": "high",
@@ -915,6 +1425,21 @@
 "subtopic": "General",
 "takeaway": "Metabolically unhealthy obese children had lower thiol and higher disulfide and ischemia-modified albumin than healthy controls, suggesting greater oxidative imbalance.",
 "topic": "Obesity/Metabolic"
+},
+"31421951": {
+"confidence": "high",
+"endocrine_subject": "yes",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": null,
+"pediatric": "yes",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Guideline/Consensus",
+"subtopic": "Skeletal Fragility",
+"takeaway": "New ISCD pediatric positions guide use of proximal femur, forearm, and radius DXA and vertebral fracture assessment when standard scan sites are not possible or optimal.",
+"topic": "Bone/Mineral"
 },
 "31434460": {
 "confidence": "high",
@@ -2281,6 +2806,21 @@
 "takeaway": "In healthy ovulatory women aged 18 to 40, oral elagolix suppressed ovulation dose-dependently, with 78% still ovulating at the lowest dose and fewer at higher doses.",
 "topic": "General Endocrinology"
 },
+"31656225": {
+"confidence": "high",
+"endocrine_subject": "yes",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": null,
+"pediatric": "yes",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Guideline/Consensus",
+"subtopic": "General",
+"takeaway": "Metabolic and bariatric surgery is safe and effective for groups of youth with severe obesity, but access may be inadequate, especially among underserved populations.",
+"topic": "Obesity/Metabolic"
+},
 "31658436": {
 "confidence": "high",
 "endocrine_subject": "yes",
@@ -3375,6 +3915,21 @@
 "subtopic": "Autoimmune & acquired hypothyroidism",
 "takeaway": "Across six trials of 2,249 euthyroid women with thyroid autoimmunity, levothyroxine did not improve pregnancy outcomes overall, though individualized dosing reduced miscarriage risk.",
 "topic": "Thyroid"
+},
+"31760824": {
+"confidence": "high",
+"endocrine_subject": "yes",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": null,
+"pediatric": "partly",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Guideline/Consensus",
+"subtopic": "GH deficiency & therapy",
+"takeaway": "This guideline gives 58 recommendations for adult and transition-age growth hormone deficiency, stressing stimulation testing with appropriate cut-points, cautious assay interpretation, and individualized treatment.",
+"topic": "Growth"
 },
 "31761939": {
 "confidence": "high",
@@ -6705,6 +7260,21 @@
 "subtopic": "Nodules & cancer",
 "takeaway": "In 118 children and adolescents with differentiated thyroid cancer, pre-ablation stimulated thyroglobulin at or below 17.8 ng/mL predicted disease-free status with a 96.8% negative predictive value.",
 "topic": "Thyroid"
+},
+"31964759": {
+"confidence": "medium",
+"endocrine_subject": "partly",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": null,
+"pediatric": "yes",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Guideline/Consensus",
+"subtopic": "General",
+"takeaway": "These recommendations, based on literature review and expert consensus, help pediatricians care for children with confirmed Williams syndrome but do not replace individualized assessment and treatment.",
+"topic": "Genetics"
 },
 "31965152": {
 "confidence": "medium",
@@ -12301,6 +12871,21 @@
 "takeaway": null,
 "topic": "Diabetes"
 },
+"32348471": {
+"confidence": "medium",
+"endocrine_subject": "yes",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": 55,
+"pediatric": "yes",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Guideline/Consensus",
+"subtopic": "Syndromic short stature",
+"takeaway": "Experts agreed that ovarian tissue cryopreservation should be offered to young females with Turner syndrome, but first only in a safe, controlled research setting with proper counselling and informed consent.",
+"topic": "Growth"
+},
 "32348954": {
 "confidence": "high",
 "endocrine_subject": "yes",
@@ -14130,6 +14715,21 @@
 "subtopic": "T1D·Stage",
 "takeaway": "In 80 TrialNet participants followed through diagnosis, C-peptide stayed stable until about six months before type 1 diabetes was diagnosed and then declined.",
 "topic": "Diabetes"
+},
+"32457214": {
+"confidence": "high",
+"endocrine_subject": "partly",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": null,
+"pediatric": "yes",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Guideline/Consensus",
+"subtopic": "Syndromic short stature",
+"takeaway": "Updated guidance for achondroplasia helps clinicians identify patients at high risk of serious complications and intervene before those complications develop.",
+"topic": "Growth"
 },
 "32457535": {
 "confidence": "low",
@@ -40756,6 +41356,21 @@
 "takeaway": "A phase 2 randomized trial tested imatinib in recent-onset type 1 diabetes to preserve beta-cell function; the authors stress that careful toxicity monitoring is required.",
 "topic": "Diabetes"
 },
+"34214482": {
+"confidence": "high",
+"endocrine_subject": "yes",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": null,
+"pediatric": "yes",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Guideline/Consensus",
+"subtopic": "Water balance",
+"takeaway": "Children with idiopathic pituitary stalk thickening or central diabetes insipidus need pituitary testing, specialist imaging, tumour markers, and occult disease workup because 40% of cases harbour rare malignancies.",
+"topic": "Pituitary"
+},
 "34218547": {
 "confidence": "high",
 "endocrine_subject": "yes",
@@ -48375,6 +48990,21 @@
 "subtopic": "Hyperthyroidism & Graves",
 "takeaway": "In a single-arm trial of 27 young people with Graves hyperthyroidism, adjuvant rituximab with 12 months of antithyroid drugs gave a 48% remission rate at 24 months, above the prespecified threshold.",
 "topic": "Thyroid"
+},
+"34687601": {
+"confidence": "medium",
+"endocrine_subject": "yes",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": null,
+"pediatric": "no",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Guideline/Consensus",
+"subtopic": "Adrenal tumors & Cushing",
+"takeaway": "A Pituitary Society consensus workshop updated recommendations and algorithms for diagnosing Cushing syndrome and for managing Cushing disease with surgery, medication, and radiation.",
+"topic": "Adrenal"
 },
 "34689140": {
 "confidence": "high",
@@ -59641,6 +60271,21 @@
 "takeaway": "In children with new-onset type 1 diabetes and positive coeliac screening, biopsy confirmation within six months versus 6 to 36 months gave similar HbA1c, cardiovascular markers, acute complications and growth at follow-up.",
 "topic": "Diabetes"
 },
+"35490285": {
+"confidence": "medium",
+"endocrine_subject": "partly",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": null,
+"pediatric": "yes",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Guideline/Consensus",
+"subtopic": "General",
+"takeaway": null,
+"topic": "Genetics"
+},
 "35498403": {
 "confidence": "high",
 "endocrine_subject": "yes",
@@ -61140,6 +61785,21 @@
 "subtopic": "Skeletal Fragility",
 "takeaway": "In 64 adolescents with long-standing type 1 diabetes, bone density was reduced at the femoral neck and arms but normal at the lumbar spine, and 50% reported fractures.",
 "topic": "Bone/Mineral"
+},
+"35603599": {
+"confidence": "low",
+"endocrine_subject": "no",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": null,
+"pediatric": "yes",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Guideline/Consensus",
+"subtopic": "General",
+"takeaway": "The statement reviews new evidence and provides guidance on applying ambulatory blood pressure monitoring in children and adolescents, with an updated, simplified classification scheme.",
+"topic": "General Endocrinology"
 },
 "35604789": {
 "confidence": "high",
@@ -67876,6 +68536,21 @@
 "takeaway": "Among 651 young people with type 1 diabetes and COVID-19, having at least one comorbidity roughly doubled the odds of hospitalization (OR 2.0).",
 "topic": "Diabetes"
 },
+"36054621": {
+"confidence": "high",
+"endocrine_subject": "yes",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": null,
+"pediatric": "no",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Guideline/Consensus",
+"subtopic": "PTH/Calcium",
+"takeaway": "Measuring PTH 12 to 24 hours after total thyroidectomy is recommended to predict who will not develop permanent hypoparathyroidism; calcium and active vitamin D are suggested first-line for chronic disease.",
+"topic": "Bone/Mineral"
+},
 "36054923": {
 "confidence": "high",
 "endocrine_subject": "yes",
@@ -68130,6 +68805,21 @@
 "subtopic": "Nodules & cancer",
 "takeaway": "In Fukushima youth aged 6-20, low TSH and reduced feedback indices were linked to thyroid nodules, mainly at ages 12-17, suggesting an age-dependent pituitary-thyroid set point.",
 "topic": "Thyroid"
+},
+"36066457": {
+"confidence": "high",
+"endocrine_subject": "yes",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": null,
+"pediatric": "no",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Guideline/Consensus",
+"subtopic": "Technology",
+"takeaway": "Automated insulin delivery is safe and effective for improving glycemia and reducing hypoglycemia risk, and this consensus guides its clinical use and insurance coverage decisions.",
+"topic": "Diabetes"
 },
 "36068006": {
 "confidence": "low",
@@ -69481,6 +70171,21 @@
 "takeaway": "In Nigerian children with type 1 diabetes, compliance was poor: 39% followed insulin recommendations well and 20% followed diet advice, with maternal education the main correlate.",
 "topic": "Diabetes"
 },
+"36149449": {
+"confidence": "high",
+"endocrine_subject": "yes",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": null,
+"pediatric": "no",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Guideline/Consensus",
+"subtopic": "General",
+"takeaway": "Endocrine toxicities from immune checkpoint inhibitors are mostly permanent except thyroiditis, do not require stopping treatment, and generally show no clear benefit from high-dose glucocorticoids.",
+"topic": "General Endocrinology"
+},
 "36149814": {
 "confidence": "high",
 "endocrine_subject": "yes",
@@ -69840,6 +70545,21 @@
 "subtopic": "Technology",
 "takeaway": "In 90 adults and children switched from standard care to the insulin-only bionic pancreas, HbA1c fell by about 0.55% over 13 weeks, similar in size to the randomized trial.",
 "topic": "Diabetes"
+},
+"36175155": {
+"confidence": "medium",
+"endocrine_subject": "partly",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": null,
+"pediatric": "partly",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Guideline/Consensus",
+"subtopic": "Adrenal insufficiency",
+"takeaway": "Experts recommend regular monitoring for adrenal failure and cerebral disease in all male patients with adrenoleukodystrophy, with hematopoietic cell transplant as treatment of choice for cerebral disease.",
+"topic": "Adrenal"
 },
 "36175392": {
 "confidence": "high",
@@ -70965,6 +71685,21 @@
 "subtopic": "General",
 "takeaway": "Reviews somatostatin biology and somatostatin receptor ligands in congenital hyperinsulinism, noting variable efficacy, loss of response and adverse effects such as bowel ischaemia.",
 "topic": "Hyperinsulinism"
+},
+"36238954": {
+"confidence": "high",
+"endocrine_subject": "yes",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": null,
+"pediatric": "partly",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Guideline/Consensus",
+"subtopic": "General",
+"takeaway": "WPATH Standards of Care version 8 offers flexible clinical guidance across 18 chapters, including assessment of children and adolescents, hormone therapy, surgery, and mental health care.",
+"topic": "Gender Medicine"
 },
 "36239000": {
 "confidence": "high",
@@ -77881,6 +78616,21 @@
 "takeaway": "Serum MKRN3 was lower in 92 children with central precocious puberty than in controls, lowest in obese CPP, where it correlated negatively with BMI.",
 "topic": "Puberty"
 },
+"36729053": {
+"confidence": "high",
+"endocrine_subject": "partly",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": null,
+"pediatric": "yes",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Guideline/Consensus",
+"subtopic": "General",
+"takeaway": "Updated consensus recommendations guide evaluation, surveillance, and management of the many physical, cognitive, behavioral, and psychiatric problems in children with 22q11.2 deletion syndrome, plus genetic counseling.",
+"topic": "Genetics"
+},
 "36730530": {
 "confidence": "high",
 "endocrine_subject": "yes",
@@ -79290,6 +80040,21 @@
 "subtopic": "Technology",
 "takeaway": "Open-source AndroidAPS was tested in 16 adolescents and young adults with type 1 diabetes across three closed-loop scenarios, examining safety and feasibility.",
 "topic": "Diabetes"
+},
+"36827523": {
+"confidence": "high",
+"endocrine_subject": "yes",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": null,
+"pediatric": "yes",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Guideline/Consensus",
+"subtopic": "Congenital hypothyroidism",
+"takeaway": "All infants should have newborn screening for congenital hypothyroidism, with prompt levothyroxine 10 to 15 mcg/kg daily; symptomatic infants need TSH and free thyroxine testing even if screening was normal.",
+"topic": "Thyroid"
 },
 "36829271": {
 "confidence": "medium",
@@ -81135,6 +81900,21 @@
 "subtopic": "Syndromic short stature",
 "takeaway": "In a three-generation Chinese family with tricho-rhino-phalangeal syndrome I, whole-exome sequencing identified a TRPS1 variant, and growth hormone treatment was described.",
 "topic": "Growth"
+},
+"36994715": {
+"confidence": "low",
+"endocrine_subject": "no",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": null,
+"pediatric": "yes",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Guideline/Consensus",
+"subtopic": "General",
+"takeaway": "Primary hypertension is the leading type of childhood hypertension, driven mainly by excess adiposity and suboptimal lifestyle, and is linked to adult hypertension and measurable target organ injury.",
+"topic": "General Endocrinology"
 },
 "36995872": {
 "confidence": "high",
@@ -87241,6 +88021,21 @@
 "takeaway": "In people with HIV and prediabetes in Tanzania, metformin did not lower blood glucose more than placebo at 12 months, though it was found safe.",
 "topic": "Diabetes"
 },
+"37462699": {
+"confidence": "high",
+"endocrine_subject": "yes",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": null,
+"pediatric": "yes",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Guideline/Consensus",
+"subtopic": "General",
+"takeaway": "The USPSTF found insufficient evidence to weigh benefits and harms of screening asymptomatic children and adolescents 20 years or younger for lipid disorders.",
+"topic": "Lipids"
+},
 "37463572": {
 "confidence": "high",
 "endocrine_subject": "yes",
@@ -89700,6 +90495,21 @@
 "subtopic": "PTH/Calcium",
 "takeaway": "In children with GNAS-confirmed pseudohypoparathyroidism type IA followed up to 20 years, early obesity and raised PTH came first, hypocalcaemia about three years later, and adult female height was very short.",
 "topic": "Bone/Mineral"
+},
+"37670148": {
+"confidence": "high",
+"endocrine_subject": "yes",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": null,
+"pediatric": "partly",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Guideline/Consensus",
+"subtopic": "Pituitary tumors",
+"takeaway": "This consensus gives graded recommendations for prolactinoma diagnosis and treatment, including dopamine agonist withdrawal, indications for surgery and radiation, and management in children and adolescents.",
+"topic": "Pituitary"
 },
 "37670877": {
 "confidence": "high",
@@ -92251,6 +93061,21 @@
 "takeaway": "In 77 pregnant women with subclinical hypothyroidism, offspring developmental differences appeared at a lower TSH cutoff, with a possible sex effect, underlining the need to define pregnancy thyroid normality.",
 "topic": "Thyroid"
 },
+"37884467": {
+"confidence": "high",
+"endocrine_subject": "yes",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": null,
+"pediatric": "partly",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Guideline/Consensus",
+"subtopic": "Skeletal Fragility",
+"takeaway": "Adults on glucocorticoids for over 3 months need prompt fracture risk assessment and drug treatment if risk is medium or higher; separate recommendations address children and other special populations.",
+"topic": "Bone/Mineral"
+},
 "37886638": {
 "confidence": "high",
 "endocrine_subject": "yes",
@@ -93360,6 +94185,21 @@
 "subtopic": "General",
 "takeaway": "An 8-year-old boy with alpha-mannosidosis, first thought to have celiac disease, showed novel ultrastructural bone marrow findings, the first reported in humans.",
 "topic": "Genetics"
+},
+"37982855": {
+"confidence": "medium",
+"endocrine_subject": "yes",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": null,
+"pediatric": "yes",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Guideline/Consensus",
+"subtopic": "Skeletal Fragility",
+"takeaway": "The working group proposes diagnosing pediatric hypophosphatasia when two major criteria, or one major and two minor criteria, are present.",
+"topic": "Bone/Mineral"
 },
 "37988593": {
 "confidence": "high",
@@ -105901,6 +106741,21 @@
 "takeaway": "A neonate with systemic pseudohypoaldosteronism type 1B from a novel homozygous SCNN1A variant presented with salt wasting, hyponatremia and hyperkalemia.",
 "topic": "Adrenal"
 },
+"38963712": {
+"confidence": "high",
+"endocrine_subject": "yes",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": null,
+"pediatric": "partly",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Guideline/Consensus",
+"subtopic": "General",
+"takeaway": "These guidelines summarize clinical features, investigations, molecular diagnostic criteria, and management pathways for rare genetic disorders of thyroid hormone transport, metabolism, and action.",
+"topic": "Thyroid"
+},
 "38963811": {
 "confidence": "high",
 "endocrine_subject": "yes",
@@ -106995,6 +107850,21 @@
 "subtopic": "GH deficiency & therapy",
 "takeaway": "In expert workshops with 22 clinicians in Italy and Korea, a connected GH injection device and digital platform were seen as easy to use and likely to support adherence and data-driven decisions.",
 "topic": "Growth"
+},
+"39052901": {
+"confidence": "high",
+"endocrine_subject": "yes",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": null,
+"pediatric": "no",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Guideline/Consensus",
+"subtopic": "General",
+"takeaway": "Five diabetes organizations updated consensus recommendations for diagnosing, treating, and preventing diabetic ketoacidosis and hyperglycemic hyperosmolar state in adults.",
+"topic": "Diabetes"
 },
 "39054034": {
 "confidence": "high",
@@ -114390,6 +115260,21 @@
 "subtopic": "General",
 "takeaway": "The ADA 2025 Standards of Care chapter gives annual clinical recommendations for children and adolescents with diabetes, with evidence grading.",
 "topic": "Diabetes"
+},
+"39652037": {
+"confidence": "medium",
+"endocrine_subject": "yes",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": null,
+"pediatric": "no",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Guideline/Consensus",
+"subtopic": "Delayed puberty & hypogonadism",
+"takeaway": "The updated guideline provides 145 recommendations for premature ovarian insufficiency, including that a single elevated FSH above 25 IU is sufficient for diagnosis.",
+"topic": "Puberty"
 },
 "39653802": {
 "confidence": "high",
@@ -123976,6 +124861,21 @@
 "takeaway": "In 26 members of a four-generation Saudi family with X-linked hypophosphatemia, disease burden was high in those with delayed diagnosis and poor treatment adherence.",
 "topic": "Bone/Mineral"
 },
+"40300071": {
+"confidence": "high",
+"endocrine_subject": "yes",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": null,
+"pediatric": "yes",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Guideline/Consensus",
+"subtopic": "General",
+"takeaway": null,
+"topic": "Obesity/Metabolic"
+},
 "40300586": {
 "confidence": "high",
 "endocrine_subject": "yes",
@@ -126060,6 +126960,21 @@
 "subtopic": "General",
 "takeaway": "A financial model using visit data from 234 participants of a virtual diabetes clinic suggests care could be viable, though profitability depends on privately insured patients and excludes fixed clinic costs.",
 "topic": "Diabetes"
+},
+"40360374": {
+"confidence": "high",
+"endocrine_subject": "yes",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": null,
+"pediatric": "partly",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Guideline/Consensus",
+"subtopic": "General",
+"takeaway": "Experts define persistent chylomicronemia as triglycerides of at least 1000 mg/dL in more than half of measurements; alarm features such as childhood pancreatitis mark very high pancreatitis risk.",
+"topic": "Lipids"
 },
 "40364581": {
 "confidence": "high",
@@ -130425,6 +131340,21 @@
 "subtopic": "GH deficiency & therapy",
 "takeaway": "A height-gain prediction model from mid-puberty was validated for rhGH-treated boys with idiopathic isolated GHD but was not reliable for girls, so it may help decide on continuing rhGH in boys.",
 "topic": "Growth"
+},
+"40685150": {
+"confidence": "high",
+"endocrine_subject": "partly",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": null,
+"pediatric": "yes",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Guideline/Consensus",
+"subtopic": "General",
+"takeaway": "This clinical report guides providers in identifying children with 22q11.2 deletion syndrome at high risk of serious sequelae so they can intervene before complications develop.",
+"topic": "Genetics"
 },
 "40685667": {
 "confidence": "high",
@@ -145501,6 +146431,21 @@
 "takeaway": "In 88 pre-pubertal children with idiopathic short stature, once-weekly somapacitan gave a 52-week mean height velocity of 10.2 cm/year, similar to 10.6 cm/year with daily GH.",
 "topic": "Growth"
 },
+"41713690": {
+"confidence": "medium",
+"endocrine_subject": "yes",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": null,
+"pediatric": "no",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Guideline/Consensus",
+"subtopic": "General",
+"takeaway": "Lipodystrophy care requires early recognition through fat distribution and metabolic assessment, then multidisciplinary management with lifestyle measures, metabolic drugs, and metreleptin in eligible patients.",
+"topic": "Obesity/Metabolic"
+},
 "41713969": {
 "confidence": "medium",
 "endocrine_subject": "yes",
@@ -145815,6 +146760,21 @@
 "subtopic": "Nodules & cancer",
 "takeaway": "Across 2,728 thyroid fine-needle aspirations in patients aged 0–25, age-specific malignancy risks were calculated, with malignancy prevalence among operated nodules falling with age.",
 "topic": "Thyroid"
+},
+"41741298": {
+"confidence": "high",
+"endocrine_subject": "yes",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": null,
+"pediatric": "partly",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Guideline/Consensus",
+"subtopic": "General",
+"takeaway": "The updated consensus recommends universal pediatric and family cascade screening for familial hypercholesterolemia, with intensified LDL cholesterol goals and stepwise therapy starting with lifestyle, statins, and ezetimibe.",
+"topic": "Lipids"
 },
 "41741810": {
 "confidence": "high",
@@ -147931,6 +148891,21 @@
 "takeaway": "In 573 children with 21-hydroxylase-deficient CAH from the I-CAH Registry, growth and BMI trajectories, including the timing of adiposity rebound, were modelled against glucocorticoid and mineralocorticoid doses.",
 "topic": "Adrenal"
 },
+"41824552": {
+"confidence": "high",
+"endocrine_subject": "yes",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": null,
+"pediatric": "no",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Guideline/Consensus",
+"subtopic": "General",
+"takeaway": "This 2026 multisociety guideline replaces the 2018 cholesterol guideline and addresses evaluation, management, and monitoring of dyslipidemias, including hypertriglyceridemia and elevated lipoprotein(a).",
+"topic": "Lipids"
+},
 "41830209": {
 "confidence": "high",
 "endocrine_subject": "yes",
@@ -148020,6 +148995,21 @@
 "subtopic": "General",
 "takeaway": null,
 "topic": "Obesity/Metabolic"
+},
+"41833317": {
+"confidence": "medium",
+"endocrine_subject": "partly",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": null,
+"pediatric": "yes",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Guideline/Consensus",
+"subtopic": "General",
+"takeaway": "The guideline replaces \"failure to thrive\" with \"faltering weight\" defined by z scores, limits diagnostic testing to selected children, and recommends increased calories, oral supplements, and feeding therapy.",
+"topic": "Growth"
 },
 "41837125": {
 "confidence": "high",
@@ -153120,6 +154110,21 @@
 "subtopic": "General",
 "takeaway": "In 884 Chinese people with young-onset diabetes aged 18-50, a three-year precision-medicine program improved treatment targets and beta-cell proxies but did not reduce complications (26.3% vs 28.2%).",
 "topic": "Diabetes"
+},
+"42119588": {
+"confidence": "high",
+"endocrine_subject": "yes",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": 14360,
+"pediatric": "no",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Guideline/Consensus",
+"subtopic": "General",
+"takeaway": "A global consensus process renamed polycystic ovary syndrome as polyendocrine metabolic ovarian syndrome to better reflect its endocrine, metabolic, and ovarian features and reduce stigma.",
+"topic": "PCOS"
 },
 "42124437": {
 "confidence": "high",
@@ -161161,6 +162166,21 @@
 "takeaway": "In 878 Turkish adolescents and young adults with PCOS/PMOS, mid-adolescent AMH was higher and largely unexplained by BMI; without controls, results describe only within-PCOS variation.",
 "topic": "PCOS"
 },
+"42625006": {
+"confidence": "high",
+"endocrine_subject": "yes",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": null,
+"pediatric": "yes",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Guideline/Consensus",
+"subtopic": "Syndromic short stature",
+"takeaway": "An international Delphi panel proposes major and minor criteria for diagnosing hypochondroplasia, with guidance on molecular testing, radiographs, and brain MRI.",
+"topic": "Growth"
+},
 "42625298": {
 "confidence": "medium",
 "endocrine_subject": "yes",
@@ -163035,6 +164055,21 @@
 "subtopic": "General",
 "takeaway": "Eight children with genetically confirmed ketone metabolism defects, mostly from consanguineous families, presented with severe metabolic acidosis after triggers such as infections or diet changes.",
 "topic": "Genetics"
+},
+"42742157": {
+"confidence": "high",
+"endocrine_subject": "yes",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": null,
+"pediatric": "no",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Guideline/Consensus",
+"subtopic": "T1D",
+"takeaway": "The updated ADA/EASD consensus on adult type 1 diabetes emphasizes new technologies, therapies delaying stage 3 disease, complication screening, and management of obesity and cardiovascular risk.",
+"topic": "Diabetes"
 },
 "42745756": {
 "confidence": "high",
@@ -169396,6 +170431,21 @@
 "takeaway": "Male infants of mothers with Graves' disease showed altered minipuberty with greater testicular volume and penile length, while infants of mothers with gestational thyrotoxicosis did not.",
 "topic": "Puberty"
 },
+"43120615": {
+"confidence": "high",
+"endocrine_subject": "yes",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": null,
+"pediatric": "yes",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Guideline/Consensus",
+"subtopic": "General",
+"takeaway": "The authors call for equitable access to continuous glucose monitoring for children with hyperinsulinism through stronger guidelines, sustainable funding, and faster device innovation and regulatory approval.",
+"topic": "Hyperinsulinism"
+},
 "43121422": {
 "confidence": "high",
 "endocrine_subject": "yes",
@@ -170191,6 +171241,21 @@
 "takeaway": "In five people, two urinary ovulation platforms gave variable agreement with ultrasound and serum hormones, with positive agreement of 86% and 29%, supporting larger studies.",
 "topic": "General Endocrinology"
 },
+"43180143": {
+"confidence": "medium",
+"endocrine_subject": "yes",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": null,
+"pediatric": "yes",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Guideline/Consensus",
+"subtopic": "Skeletal Fragility",
+"takeaway": "No hormonal contraceptive should be categorically withheld from adolescents because of bone health concerns alone, although long-term fracture outcome data are lacking.",
+"topic": "Bone/Mineral"
+},
 "43180919": {
 "confidence": "high",
 "endocrine_subject": "yes",
@@ -170235,6 +171300,66 @@
 "subtopic": "General",
 "takeaway": "In an 8-month-old with diazoxide-unresponsive ABCC8 congenital hyperinsulinism, weekly efpegerglucagon reduced hypoglycemia and allowed octreotide weaning, potentially avoiding pancreatectomy.",
 "topic": "Hyperinsulinism"
+},
+"43183000": {
+"confidence": "medium",
+"endocrine_subject": "yes",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": null,
+"pediatric": "no",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Guideline/Consensus",
+"subtopic": "T2D",
+"takeaway": "This section of the ADA Standards of Care 2027 presents current clinical practice recommendations on obesity and weight management in the treatment of diabetes.",
+"topic": "Diabetes"
+},
+"43183002": {
+"confidence": "high",
+"endocrine_subject": "yes",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": null,
+"pediatric": "partly",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Guideline/Consensus",
+"subtopic": "Technology",
+"takeaway": "This section of the ADA Standards of Care 2027 presents current clinical practice recommendations on diabetes technology.",
+"topic": "Diabetes"
+},
+"43183006": {
+"confidence": "high",
+"endocrine_subject": "yes",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": null,
+"pediatric": "partly",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Guideline/Consensus",
+"subtopic": "General",
+"takeaway": "This section of the ADA Standards of Care 2027 presents current clinical practice recommendations on diagnosing and classifying diabetes.",
+"topic": "Diabetes"
+},
+"43183007": {
+"confidence": "high",
+"endocrine_subject": "yes",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": null,
+"pediatric": "partly",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Guideline/Consensus",
+"subtopic": "General",
+"takeaway": "This section of the ADA Standards of Care 2027 presents current recommendations on glycemic goals, hypoglycemia, and hyperglycemic crises.",
+"topic": "Diabetes"
 },
 "43183013": {
 "confidence": "high",
@@ -170611,6 +171736,21 @@
 "takeaway": "Children with achondroplasia often gain abdominal fat early without typical insulin resistance, and BMI can overestimate adiposity, so body composition and condition-specific charts are needed.",
 "topic": "Obesity/Metabolic"
 },
+"43221984": {
+"confidence": "medium",
+"endocrine_subject": "yes",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": null,
+"pediatric": "partly",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Guideline/Consensus",
+"subtopic": "Skeletal Fragility",
+"takeaway": "Experts updated recommendations for diagnosing, treating, and monitoring fibrous dysplasia/McCune-Albright syndrome, including extraskeletal endocrine disease and new guidance on denosumab, burosumab, and pain phenotyping.",
+"topic": "Bone/Mineral"
+},
 "43224848": {
 "confidence": "high",
 "endocrine_subject": "yes",
@@ -170699,6 +171839,21 @@
 "study_type": "Observational/Cohort",
 "subtopic": "General",
 "takeaway": "A favorable maternal omega-3 to omega-6 profile in pregnancy was associated with lower childhood BMI, less fat accumulation and better metabolic health at 10 years in 4,126 mother-child pairs.",
+"topic": "Obesity/Metabolic"
+},
+"43243773": {
+"confidence": "high",
+"endocrine_subject": "yes",
+"human": "yes",
+"labeled_on": "2026-12-30",
+"model": "claude-haiku-5-5",
+"participants": null,
+"pediatric": "yes",
+"primary_outcome_met": "not_applicable",
+"prompt_version": "v2.1",
+"study_type": "Guideline/Consensus",
+"subtopic": "General",
+"takeaway": "A global consortium provides evidence-based recommendations on obesity-specific interpretation of thyroid, growth hormone-IGF1, and adrenal testing in children, and on when to test for nonsyndromic genetic obesity.",
 "topic": "Obesity/Metabolic"
 },
 "43243779": {
