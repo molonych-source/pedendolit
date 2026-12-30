@@ -6,6 +6,13 @@ git history (33 commits to that date) and the dated sections formerly in `MEMORY
 
 ---
 
+### [2026-12-30] guideline approvals (December sweep)
+
+Christian reviewed the 13 December candidates and approved 8: 42948146, 42977490, 42876094,
+43073169, 42887691, 43084303, 42974096, 42947898. The other 5, plus the 12 the agent rejected,
+are recorded as rejected in `guideline_decisions.json` (671 -> 696). Merged with `--backfill`, so
+the 72 NEW flags from 12-29 are unchanged. Store 11391 -> 11399. Regression check PASS.
+
 ### [2026-12-29] weekly-refresh (catch-up, cloud, Informatics Work project)
 
 First refresh since 2026-11-15. Two causes: the cloud weekly task could not reach NCBI (failed
