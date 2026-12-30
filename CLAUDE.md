@@ -70,8 +70,9 @@ python3 build_dashboard.py
 - `--run-date` overrides "today" (useful for testing/backfills); it drives the
   60-day archive cutoff and `review_period` labeling.
 
-The full weekly procedure (date windows, MCP batching, PMID dedup) is in
-`WEEKLY_REFRESH_RUNBOOK.md`. To trigger it, just ask: "run the PedEndoLit weekly refresh."
+The full weekly procedure is in `WEEKLY_REFRESH_RUNBOOK.md`. Since 2026-12-30 the weekly
+refresh and the monthly guideline sweep run as cloud scheduled tasks in Christian's
+"Informatics Work" Claude project, not on the Mac. Keep only one weekly task on. To trigger it, just ask: "run the PedEndoLit weekly refresh."
 
 ## Architecture / key files
 
@@ -239,5 +240,5 @@ This folder **is** the git repo. `build_dashboard.py` writes `index.html` here (
 published artifact, versioned) plus two identical convenience copies:
 `PedEndoLit-Dashboard.html` here (gitignored — same bytes as `index.html`) and one at the
 `01_Clinical_Research/` level, outside the repo. Publishing = commit and push; Pages
-redeploys on its own, with a roughly 10-minute CDN cache. Auto-publish on a schedule is
-still a `TASKS.md` item.
+redeploys on its own, with a roughly 10-minute CDN cache. The weekly scheduled task
+publishes this way when every check passes.
