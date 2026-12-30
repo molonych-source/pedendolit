@@ -1,18 +1,15 @@
 # pub_date repair
 
-APPLIED. Checked 8, changed 4, already correct 4, no usable date 0.
+APPLIED. Checked 1, changed 1, already correct 0, no usable date 0.
 
-2 articles move to a different month bucket, which is what any date filter or newest-first sort reads.
+1 articles move to a different month bucket, which is what any date filter or newest-first sort reads.
 
 | precision | articles |
 |---|---|
-| day | 8 |
+| day | 1 |
 
 ## Changes (first 80)
 
 | PMID | old | new | precision | source | title |
 |---|---|---|---|---|---|
-| 42948146 | `2026-10` | `2026-10-27` | day | article | Synopsis of the World Health Organization Guidelines on Childhood and  |
-| 42974096 | `2026-10` | `2026-10-03` | day | article | Multi-nutrient Optimization for Skeletal Advancement and Integrated Ca |
-| 42977490 | `2026-11-03` | `2026-12-20` | day | article | Recommendations for the use of semaglutide for the management of obesi |
-| 42947898 | `2026-11` | `2026-07-10` | day | article | Recommendations for transitioning diabetes, epilepsy, and ADHD youth.  |
+| 41741298 | `2026-04` | `2026-01-29` | day | article | Update on familial hypercholesterolemia: An expert clinical consensus  |

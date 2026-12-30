@@ -6,6 +6,24 @@ git history (33 commits to that date) and the dated sections formerly in `MEMORY
 
 ---
 
+### [2026-12-30] missing-guidelines list: 77 added, 19 relabeled
+
+Christian approved numbers 1-63, D3, and R1-R7 from the gap review
+(https://claude.ai/artifact/U2KuG9XV7ffRk4XBo26DmT). Merged with `--backfill` and
+`--run-date 2026-12-29`, so the 72 NEW flags from 12-29 are unchanged. Store 11399 -> 11476.
+
+- **77 added** (76 for numbers 1-63, plus 41741298, declined 2026-10-13 and now approved).
+  Raw records: `raw_guidelines_2026-12-30_gap_list.json`.
+- **29 of the 77 had the wrong automatic topic**; topic set per article in
+  `classifier_qa_decisions.json` (`decided_by: claude`, not yet reviewed by Christian).
+- **R1-R6:** 12 articles relabeled Guideline/Consensus and recorded as approved. The four ISPAD
+  2026 chapters now head their 2022 and 2018 editions in `guideline_groups.json`.
+- **R7:** 7 articles that are not guidelines relabeled by hand (31694397, 32229598, 37051202,
+  37278187, 42800888, 42137355, 40623385). **A `--rebuild` would undo R7**: the title test in
+  `classify_study_type` marks them as guidelines again. A lasting fix needs a classifier change.
+- `check_guideline_recall.py` will now report misses: many of these were approved precisely
+  because the sweep's query cannot find them. The query change is not yet decided.
+
 ### [2026-12-30] guideline approvals (December sweep)
 
 Christian reviewed the 13 December candidates and approved 8: 42948146, 42977490, 42876094,
