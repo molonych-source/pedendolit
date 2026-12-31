@@ -1,0 +1,22 @@
+{
+ "_note": "Same paper in different journals. same_paper: approved, shown as one entry. not_same: looked alike but are different papers. Guidelines folded as 'copy' in guideline_groups.json count as approved too. Same-DOI records need no entry here. See article_copies.py.",
+ "same_paper": [
+  ["37125945", "37125948"],
+  ["41104464", "41325415"],
+  ["41104466", "41308060"],
+  ["41104467", "41289222"],
+  ["41104468", "41308070"],
+  ["41104469", "41308051"],
+  ["41104470", "41308050"],
+  ["41104471", "41296665"],
+  ["41104472", "41296660"],
+  ["41104474", "41325413"],
+  ["41104475", "41308056"],
+  ["41104476", "41308071"],
+  ["41104477", "41308059"],
+  ["41104478", "41308065"]
+ ],
+ "not_same": [
+  ["37218136", "38630639"]
+ ]
+}

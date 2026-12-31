@@ -92,6 +92,14 @@ kept for reference only.
    so the page only says "Free full text (PMC)" when it is true. Must run after step 6 and
    before step 7. **Not a gate:** if it fails, publish anyway and mention it in the report;
    new subscription articles just show no free link until it next runs.
+6d. Run: `python3 article_copies.py` (since 2026-12-30, about 2 seconds) — lists papers that
+   look co-published in more than one journal and are not yet decided. It changes nothing.
+   Put every listed pair in the report for Christian's yes or no; approved pairs go in
+   `same_paper` and rejected ones in `not_same` in `article_copies.json`. Never decide a pair
+   without Christian's answer. Same-DOI copies combine by themselves at build time. **Not a gate:** publish
+   even if pairs are waiting or the script fails, and say so in the report.
+   Because of the combining, the page shows fewer articles (and sometimes fewer NEW ones)
+   than the store holds. That gap is expected.
 7. Run: `python3 build_dashboard.py` to regenerate the HTML.
 8. **Publish** — the site is live, so this step is no longer optional:
    `git add -A && git commit -m "Weekly refresh <YYYY-MM-DD>" && git push`
@@ -147,6 +155,10 @@ AND (endocrin*[tiab] OR diabetes[tiab] OR thyroid[tiab] OR puberty[tiab]
 7. `python3 apply_approvals.py` (defaults to `~/Downloads/approved_pmids.json`), then the
    three commands it prints: `build_dataset.py --raw guideline_approved_raw.json`,
    `merge_raw_sources.py`, `build_dashboard.py`.
+
+   After any `build_dataset.py` merge here, also run `python3 article_copies.py` (weekly step
+   6d) and list undecided pairs for Christian. A guideline co-published in several journals is
+   the usual case.
 
 **Record the run on `main` every month (since 2026-12-30).** Sweep results stay on the branch
 `claude/guideline-sweep-YYYY-MM` until Christian decides, but `guideline_sweep_state.json` from
