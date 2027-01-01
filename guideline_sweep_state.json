@@ -1,9 +1,9 @@
 {
- "last_fetch": "2026-12-01",
+ "last_fetch": "2027-01-01",
  "window": [
-  "2026/10/02",
-  "2026/12/01"
+  "2026/11/02",
+  "2027/01/01"
  ],
  "datetype": "edat",
- "candidates_fetched": 32
+ "candidates_fetched": 48
 }

@@ -1,179 +1,179 @@
 {
  "reviewed_by": "agent",
  "verdicts": {
-  "42948146": {
+  "43178777": {
+   "verdict": "accept",
+   "doc_type": "guideline",
+   "confidence": "high",
+   "reason": "First Iranian national guideline on hyperlipidemia in children and adolescents.",
+   "topic": "Lipids"
+  },
+  "43150151": {
+   "verdict": "accept",
+   "doc_type": "guideline",
+   "confidence": "high",
+   "reason": "ISPED good clinical practice recommendations on fragility fractures in children and adolescents.",
+   "topic": "Bone/Mineral"
+  },
+  "43123278": {
+   "verdict": "accept",
+   "doc_type": "guideline",
+   "confidence": "high",
+   "reason": "Asia-Pacific clinical practice guideline on long-acting growth hormone in pediatric growth disorders.",
+   "topic": "Growth"
+  },
+  "43194402": {
    "verdict": "accept",
    "doc_type": "guideline",
    "confidence": "medium",
-   "reason": "Synopsis of the WHO guidelines on childhood and adolescent obesity management.",
-   "topic": "Obesity/Metabolic"
-  },
-  "42977490": {
-   "verdict": "accept",
-   "doc_type": "consensus",
-   "confidence": "high",
-   "reason": "Expert consensus recommendations on semaglutide for obesity in children and young people in England.",
-   "topic": "Obesity/Metabolic"
-  },
-  "42876094": {
-   "verdict": "accept",
-   "doc_type": "consensus",
-   "confidence": "high",
-   "reason": "Chinese expert consensus on clinical use of long-acting growth hormone, mainly in children.",
+   "reason": "Chinese Medical Association guideline on short stature in children; in Chinese, no English abstract.",
    "topic": "Growth"
   },
-  "43073169": {
+  "43147456": {
    "verdict": "accept",
    "doc_type": "consensus",
-   "confidence": "high",
-   "reason": "Consensus guidance on diagnosis and treatment of familial hypercholesterolaemia in children and adolescents.",
+   "confidence": "medium",
+   "reason": "Spanish Delphi consensus on acquired hypothalamic obesity covering pediatric and adult care.",
+   "topic": "Obesity/Metabolic"
+  },
+  "43261099": {
+   "verdict": "borderline",
+   "doc_type": "position statement",
+   "confidence": "medium",
+   "reason": "Diabetes Poland statement on obesity and dysglycemia; mainly adult, with separate recommendations for children and adolescents.",
+   "topic": "Obesity/Metabolic"
+  },
+  "43195605": {
+   "verdict": "borderline",
+   "doc_type": "recommendations",
+   "confidence": "medium",
+   "reason": "Polish rheumatology osteoporosis recommendations; mainly adult, abstract mentions a pediatric part.",
+   "topic": "Bone/Mineral"
+  },
+  "43246995": {
+   "verdict": "borderline",
+   "doc_type": "consensus",
+   "confidence": "medium",
+   "reason": "Ten-expert UAE workshop on telecare for growth hormone adherence; closer to a workflow study than a guideline.",
+   "topic": "Growth"
+  },
+  "43165698": {
+   "verdict": "borderline",
+   "doc_type": "guideline",
+   "confidence": "low",
+   "reason": "ACC/AHA primary prevention of cardiovascular disease guideline; says it spans children to adults, but the subject is cardiology and the abstract gives no pediatric detail. Published in two journals.",
    "topic": "Lipids"
   },
-  "42887691": {
-   "verdict": "accept",
-   "doc_type": "consensus",
-   "confidence": "medium",
-   "reason": "Consensus framework for beta-cell preservation across T1D stages, from pediatric and adult endocrinologists.",
-   "topic": "Diabetes"
-  },
-  "43084303": {
-   "verdict": "accept",
-   "doc_type": "consensus",
-   "confidence": "medium",
-   "reason": "Consensus statement on identifying and managing elevated ketones in insulin-treated diabetes; pediatric coverage should be confirmed.",
-   "topic": "Diabetes"
-  },
-  "42974096": {
-   "verdict": "accept",
-   "doc_type": "consensus",
-   "confidence": "medium",
-   "reason": "Indian expert consensus on multi-nutrient strategies for pediatric bone health.",
-   "topic": "Bone/Mineral"
-  },
-  "43074614": {
+  "43170459": {
    "verdict": "borderline",
-   "doc_type": "not_guideline",
-   "confidence": "medium",
-   "reason": "Review discussing the WHO pediatric obesity guidelines; may be a summary rather than a guideline itself.",
-   "topic": "Obesity/Metabolic"
-  },
-  "42974480": {
-   "verdict": "borderline",
-   "doc_type": "position_statement",
+   "doc_type": "guideline",
    "confidence": "low",
-   "reason": "Egyptian obesity position statement for special populations; unclear how central pediatrics is.",
-   "topic": "Obesity/Metabolic"
+   "reason": "ACC/AHA primary prevention of cardiovascular disease guideline; says it spans children to adults, but the subject is cardiology and the abstract gives no pediatric detail. Published in two journals.",
+   "topic": "Lipids"
   },
-  "43044705": {
-   "verdict": "borderline",
-   "doc_type": "consensus",
-   "confidence": "medium",
-   "reason": "Bone-health recommendations for adults with Duchenne dystrophy including transition from pediatric care; mainly adult.",
-   "topic": "Bone/Mineral"
-  },
-  "43052030": {
-   "verdict": "borderline",
-   "doc_type": "consensus",
-   "confidence": "medium",
-   "reason": "Chinese consensus on Kabuki syndrome including growth issues; endocrine focus is peripheral.",
-   "topic": "Genetics"
-  },
-  "42947898": {
-   "verdict": "borderline",
-   "doc_type": "consensus",
-   "confidence": "medium",
-   "reason": "Transition recommendations for youth with diabetes, epilepsy and ADHD; diabetes is one of three conditions.",
-   "topic": "Diabetes"
-  },
-  "43006798": {
-   "verdict": "borderline",
-   "doc_type": "position_statement",
-   "confidence": "low",
-   "reason": "Adolescent health position statement from a gynecological endocrinology journal; broad, endocrine claim peripheral.",
-   "topic": "General Endocrinology"
-  },
-  "42922180": {
+  "43225316": {
    "verdict": "reject",
-   "doc_type": "not_guideline",
+   "doc_type": "other",
    "confidence": "high",
-   "reason": "Taiwan MASLD and obesity statement is aimed at adults.",
+   "reason": "Oral fluids and electrolytes in acute illness; not endocrine and not pediatric-focused.",
    "topic": null
   },
-  "42973022": {
+  "43153175": {
    "verdict": "reject",
-   "doc_type": "not_guideline",
+   "doc_type": "other",
    "confidence": "high",
-   "reason": "Pediatric sleep-disordered breathing is not an endocrine topic.",
+   "reason": "ACTH as a treatment for nephrotic syndrome; the subject is nephrology.",
    "topic": null
   },
-  "42912401": {
+  "43167818": {
    "verdict": "reject",
-   "doc_type": "not_guideline",
+   "doc_type": "other",
    "confidence": "high",
-   "reason": "News item about the WHO guidelines, not the guideline.",
+   "reason": "Letter commenting on the Chinese craniopharyngioma guideline, not the guideline itself.",
    "topic": null
   },
-  "43044046": {
+  "43186360": {
    "verdict": "reject",
-   "doc_type": "not_guideline",
+   "doc_type": "other",
    "confidence": "high",
-   "reason": "Pediatric respiratory support is outside endocrinology.",
+   "reason": "Asthma guideline; not endocrine.",
    "topic": null
   },
-  "43089737": {
+  "43199790": {
    "verdict": "reject",
-   "doc_type": "not_guideline",
+   "doc_type": "other",
    "confidence": "high",
-   "reason": "Document analysis of resuscitation dosing, not an endocrine guideline.",
+   "reason": "Eosinophilic esophagitis guideline; not endocrine.",
    "topic": null
   },
-  "43070145": {
+  "43263948": {
    "verdict": "reject",
-   "doc_type": "not_guideline",
+   "doc_type": "other",
    "confidence": "high",
-   "reason": "Cystic fibrosis liver/pancreas transplant consensus is not primarily endocrine.",
+   "reason": "Drug monitoring in inflammatory bowel disease; not endocrine.",
    "topic": null
   },
-  "42902704": {
+  "43131217": {
    "verdict": "reject",
-   "doc_type": "not_guideline",
+   "doc_type": "other",
    "confidence": "high",
-   "reason": "Systematic review comparing existing PCOS guidelines, not a guideline.",
+   "reason": "Cohort study of infant feeding and asthma medication; not a guideline.",
    "topic": null
   },
-  "42948520": {
+  "43262590": {
    "verdict": "reject",
-   "doc_type": "not_guideline",
+   "doc_type": "other",
    "confidence": "high",
-   "reason": "Editorial about the WHO guidance.",
+   "reason": "Population study of gestational weight gain; not a guideline.",
    "topic": null
   },
-  "42944644": {
+  "43099789": {
    "verdict": "reject",
-   "doc_type": "not_guideline",
+   "doc_type": "other",
    "confidence": "high",
-   "reason": "Audit-based lessons for diabetes surveillance, not clinical recommendations.",
+   "reason": "Case report and review on semaglutide aspiration risk; not a formal guideline.",
    "topic": null
   },
-  "42896604": {
+  "42971533": {
    "verdict": "reject",
-   "doc_type": "not_guideline",
+   "doc_type": "other",
    "confidence": "high",
-   "reason": "Qualitative study of mothers, not a guideline.",
+   "reason": "Observational study of parenteral nutrition practice; not a guideline.",
    "topic": null
   },
-  "43092836": {
+  "43149008": {
    "verdict": "reject",
-   "doc_type": "not_guideline",
+   "doc_type": "other",
    "confidence": "high",
-   "reason": "Original observational study.",
+   "reason": "Meta-analysis of thyroid nodule ultrasound criteria; not a guideline.",
    "topic": null
   },
-  "43067471": {
+  "43126245": {
    "verdict": "reject",
-   "doc_type": "not_guideline",
+   "doc_type": "other",
    "confidence": "high",
-   "reason": "Dermatology psoriasis recommendations.",
+   "reason": "Chronic urticaria guideline; not endocrine.",
+   "topic": null
+  },
+  "43184726": {
+   "verdict": "reject",
+   "doc_type": "other",
+   "confidence": "high",
+   "reason": "Practice survey on dyslipidemia in chronic kidney disease; not a guideline.",
+   "topic": null
+  },
+  "43196318": {
+   "verdict": "reject",
+   "doc_type": "other",
+   "confidence": "high",
+   "reason": "Clinician survey about the AAP obesity guideline; not a guideline.",
+   "topic": null
+  },
+  "43185922": {
+   "verdict": "reject",
+   "doc_type": "other",
+   "confidence": "high",
+   "reason": "Scoping review of type 2 diabetes screening recommendations; not a guideline.",
    "topic": null
   }
  }
